@@ -8,10 +8,9 @@ public class Main {
 
         String numPlayers = sc.nextLine(); //reads the user input line
 
-        Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
-        System.out.println("Please enter the number of players: ");
+        System.out.println("Please enter location of pack to load: "); 
 
-        String noPlayers = sc.nextLine(); //reads the user input line
+        String locationOfPlayerPack = sc.nextLine(); //reads the user input line
 
 
     }
