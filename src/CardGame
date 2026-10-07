@@ -1,0 +1,18 @@
+import java.util.Scanner; //imports the scanner class
+
+
+public class Main {
+    public static void main(String[] args) { //Main executable 
+        Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
+        System.out.println("Please enter the number of players: ");
+
+        String numPlayers = sc.nextLine(); //reads the user input line
+
+        Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
+        System.out.println("Please enter the number of players: ");
+
+        String noPlayers = sc.nextLine(); //reads the user input line
+
+
+    }
+}
