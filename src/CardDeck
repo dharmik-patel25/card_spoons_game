@@ -1,0 +1,63 @@
+ import java.util.Deque; //Deque is a double-ended queue that allows for adding and removing elements from both ends
+import java.util.ArrayDeque; // a resizeable array-based implementation of Deque interface and helps to interact 
+
+/**
+ * This class will be as a queue and will implement the FIFO stucture 
+ * 
+ * It represents one deck of cards in the game depending on the player
+ * 
+ * FIFO:
+ * One player will draw one card from the top
+ * Another player will discard one card at the bottom 
+ */
+
+public class CardDeck {
+    private final int deckNum; //this tracks which deck is being used/looked at as each player will have a different deck
+
+    //Stores the cards as a deck
+    private Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
+
+    //Create a empty deck for the player number
+    public CardDeck(deckNum) {
+        this.deckNum = deckNum; //this shows which deck is being used for which player. E.g, player 1 = 1, player 2 = 2
+    
+    }
+
+    /**
+     * Getter method to get and return the number of the deck
+     * @return the deck number
+     */
+    public int getdeckNum() {
+        return deckNum;
+    }
+
+    /**
+     * Add card to the deck
+     * This method has to be synchorised as decks will be used by two people, one adding an done discarding
+     * 
+     * @param card , the card which is being put at the BOTTOM of the deck/at the BACK of the queue
+     */
+
+    public synchorised void addCard(Card card) {
+        if (card = null) {
+            throw new IllegalArgumentException("A card cannot be null");
+        }
+
+        deck.addLast(card); //adding the card to the deck at the bottom. 
+    }
+
+    /**
+     * Remove card to the deck
+     * This method has to be synchorised as decks will be used by two people, one adding an done discarding
+     * 
+     * @return the card drawn from the deck
+     */
+
+    public synchorised Card removeCard() {
+        return deck.pollFirst(); //this removes the first item in the queue 
+    }
+
+
+
+}
+
