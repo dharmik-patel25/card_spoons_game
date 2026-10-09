@@ -57,6 +57,22 @@ public class CardDeck {
         return deck.pollFirst(); //this removes the first item in the queue 
     }
 
+    /**
+     * Method to check if the deck is empty or not
+     * @return boolean expression. If deck is empty returns true
+     */
+    public synchorised boolean deckIsEmpty() {
+        return deck.isEmpty(); //either returns true or false
+    }
+
+    /**
+     * Prints the cards in the deck for the deck output file 
+     * @return the contents in the deck 
+     */
+    public synchorised String printDeck() { //NOT SURE IF THIS WILL WORK!!!!
+        return System.out.println(deck);
+    }
+
 
 
 }
