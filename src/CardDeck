@@ -20,7 +20,6 @@ public class CardDeck {
     //Create a empty deck for the player number
     public CardDeck(deckNum) {
         this.deckNum = deckNum; //this shows which deck is being used for which player. E.g, player 1 = 1, player 2 = 2
-    
     }
 
     /**
@@ -38,7 +37,7 @@ public class CardDeck {
      * @param card , the card which is being put at the BOTTOM of the deck/at the BACK of the queue
      */
 
-    public synchorised void addCard(Card card) {
+    public synchronized void addCard(Card card) {
         if (card = null) {
             throw new IllegalArgumentException("A card cannot be null");
         }
@@ -53,7 +52,7 @@ public class CardDeck {
      * @return the card drawn from the deck
      */
 
-    public synchorised Card removeCard() {
+    public synchronized Card removeCard() {
         return deck.pollFirst(); //this removes the first item in the queue 
     }
 
@@ -61,7 +60,7 @@ public class CardDeck {
      * Method to check if the deck is empty or not
      * @return boolean expression. If deck is empty returns true
      */
-    public synchorised boolean deckIsEmpty() {
+    public synchronized boolean deckIsEmpty() {
         return deck.isEmpty(); //either returns true or false
     }
 
@@ -69,11 +68,7 @@ public class CardDeck {
      * Prints the cards in the deck for the deck output file 
      * @return the contents in the deck 
      */
-    public synchorised String printDeck() { //NOT SURE IF THIS WILL WORK!!!!
+    public synchronized String printDeck() { //NOT SURE IF THIS WILL WORK!!!!
         return System.out.println(deck);
     }
-
-
-
 }
-
