@@ -32,7 +32,7 @@ public class CardDeck {
 
     /**
      * Add card to the deck
-     * This method has to be synchorised as decks will be used by two people, one adding an done discarding
+     * This method has to be synchronised as decks will be used by two people, one adding an done discarding
      * 
      * @param card , the card which is being put at the BOTTOM of the deck/at the BACK of the queue
      */
@@ -47,7 +47,7 @@ public class CardDeck {
 
     /**
      * Remove card to the deck
-     * This method has to be synchorised as decks will be used by two people, one adding an done discarding
+     * This method has to be synchronised as decks will be used by two people, one adding an done discarding
      * 
      * @return the card drawn from the deck
      */
