@@ -1,13 +1,17 @@
 /**
  * A class representing a player
  */
-public class Player {
+public class Player  implements Runnable {
     private Card[] hand = new Card[4];
     private int playerNum;
 
     //the player is assigned a player number, starting at 1
     public Player(int playerNum) {
         this.playerNum = playerNum;
+    }
+
+    public void run() {
+        //implement
     }
 
     /**
@@ -26,12 +30,22 @@ public class Player {
         return false;
     }
 
-    /**
-     * Getter method for the player's hand
-     * returns a clone of the array so that the array attribute can't be modified by the caller of the method
-     * @return a clone of the hand array
-     */
-    public Card[] getHand() {
-        return hand.clone();
-    }
+    //Don't think any of this is necesary - I've made player a thread so main shouldn't need to call these
+    // /**
+    //  * Getter method for the player's hand.
+    //  * Returns a clone of the array so that the array attribute can't be modified by the caller of the method
+    //  * @return a clone of the hand array
+    //  */
+    // public Card[] getHand() {
+    //     return hand.clone();
+    // }
+
+    // /**
+    //  * Getter method for the player number
+    //  * (Note - not sure if this is needed, if unused we can remove)
+    //  * @return The player number attribute
+    //  */
+    // public int getPlayerNum() {
+    //     return playerNum;
+    // }
 }

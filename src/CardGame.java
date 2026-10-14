@@ -5,7 +5,7 @@ import java.io.FileNotFoundException;
 /**
  * Main executable class for the card game
  */
-
+//public class Main {
 class Main {
     public static void main(String[] args) { //Main executable 
         Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
@@ -30,6 +30,7 @@ class Main {
         
 
         //creates an array of players, assigning them a player number starting from 1
+        //note - this should work, idk, 
         Player[] players = new Player[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             players[i] = new Player(i + 1);
