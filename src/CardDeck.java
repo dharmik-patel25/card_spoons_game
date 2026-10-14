@@ -69,6 +69,8 @@ public class CardDeck {
      * @return the contents in the deck 
      */
     public synchronized String printDeck() { //NOT SURE IF THIS WILL WORK!!!!
-        return System.out.println(deck);
+        // return System.out.println(deck);   This doesn't work - made it print then return seperately.
+        System.out.println(deck);
+        return deck.toString();
     }
 }

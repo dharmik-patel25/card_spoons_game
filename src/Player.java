@@ -2,7 +2,7 @@
  * A class representing a player
  */
 public class Player {
-    private Card[4] hand;
+    private Card[] hand = new Card[4];
     private int playerNum;
 
     //the player is assigned a player number, starting at 1

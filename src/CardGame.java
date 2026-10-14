@@ -6,16 +6,16 @@ import java.io.FileNotFoundException;
  * Main executable class for the card game
  */
 
-public class Main {
+class Main {
     public static void main(String[] args) { //Main executable 
         Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
 
         //Get the number of players
-        int num = 0;
+        // int num = 0;  Is this used?
     
         System.out.println("Please enter the number of players: ");
-        while (!sc.hasNextInt() || sc <= 0) { //Validates the input if its an integer
-            System.out.println("Please enter a non-negative integer")
+        while (!sc.hasNextInt() || sc.nextInt() <= 0) { //Validates the input if its an integer
+            System.out.println("Please enter a non-negative integer");
             sc.next(); //discards the input and moves on
         }
         int numPlayers = sc.nextInt(); //reads the user input line
@@ -24,42 +24,48 @@ public class Main {
         System.out.println("Please enter location of pack to load: "); 
         String locationOfPlayerPack = sc.nextLine(); //reads the user input line    
 
+        sc.close();
+
         //Validation
         
 
         //creates an array of players, assigning them a player number starting from 1
-        Player[numPlayers] players;
+        Player[] players = new Player[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             players[i] = new Player(i + 1);
         }
 
         //creates an array of decks, assigning them a deck number starting from 1
-        CardDeck[numPlayers] decks;
+        CardDeck[] decks = new CardDeck[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             decks[i] = new CardDeck(i + 1);
         }
 
         //reads the data from the pack file, creates a card with that value, and distributes it to the player's hand / deck
         //note - idk if this works! Not sure how to test yet
-        File pack = new File(locationOfPlayerPack);
-        Scanner packReader = new Scanner(pack);
-        for (int i = 0; i < 4, i++) {
-            for (int j = 0; j < numPlayers; j++) {
-                // int nextValue = Integer.parseInt(packReader.nextLine());
-                int nextValue = packReader.nextInt();
-                Card card = new Card(nextValue);
-                players[j].addCard(card);
-                // note - should catch error here for full hand
+        File packFile = new File(locationOfPlayerPack);
+        try (Scanner packReader = new Scanner(packFile)) {
+            for (int i = 0; i < 4; i++) {
+                for (int j = 0; j < numPlayers; j++) {
+                    // int nextValue = Integer.parseInt(packReader.nextLine());
+                    int nextValue = packReader.nextInt();
+                    Card card = new Card(nextValue);
+                    players[j].addCard(card);
+                    // note - should catch error here for full hand
+                }
             }
-        }
-        while (packReader.hasNextInt()) {
-            for (int i = 0; i < numPlayers; i++) {
-                int nextValue = packReader.nextInt();
-                Card card = new Card(nextValue);
-                decks[i].addCard[card];
-                // note - should catch error here for full deck
-                // also catch error for no cards left in pack - because if pack file formatted correctly, then it should be able to finish this for loop each time
+            while (packReader.hasNextInt()) {
+                for (int i = 0; i < numPlayers; i++) {
+                    int nextValue = packReader.nextInt();
+                    Card card = new Card(nextValue);
+                    decks[i].addCard(card);
+                    // note - should catch error here for full deck
+                    // also catch error for no cards left in pack - because if pack file formatted correctly, then it should be able to finish this for loop each time
+                }
             }
+        } catch (FileNotFoundException e) {
+            System.out.println("Pack file not found");
+            e.printStackTrace();
         }
     }
 }
