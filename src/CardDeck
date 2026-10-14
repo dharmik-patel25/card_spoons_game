@@ -18,7 +18,7 @@ public class CardDeck {
     private Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
 
     //Create a empty deck for the player number
-    public CardDeck(deckNum) {
+    public CardDeck(int deckNum) {
         this.deckNum = deckNum; //this shows which deck is being used for which player. E.g, player 1 = 1, player 2 = 2
     }
 
@@ -38,7 +38,7 @@ public class CardDeck {
      */
 
     public synchronized void addCard(Card card) {
-        if (card = null) {
+        if (card == null) {
             throw new IllegalArgumentException("A card cannot be null");
         }
 

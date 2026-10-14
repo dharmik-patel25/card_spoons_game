@@ -22,8 +22,8 @@ public class Player {
                 hand[i] = card;
                 return true;
             }
-            return false;
         }
+        return false;
     }
 
     /**
