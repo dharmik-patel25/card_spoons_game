@@ -1,5 +1,5 @@
- import java.util.Deque; //Deque is a double-ended queue that allows for adding and removing elements from both ends
-import java.util.ArrayDeque; // a resizeable array-based implementation of Deque interface and helps to interact 
+import java.util.ArrayDeque; //Deque is a double-ended queue that allows for adding and removing elements from both ends
+import java.util.Deque; // a resizeable array-based implementation of Deque interface and helps to interact 
 
 /**
  * This class will be as a queue and will implement the FIFO stucture 
@@ -15,10 +15,13 @@ public class CardDeck {
     private final int deckNum; //this tracks which deck is being used/looked at as each player will have a different deck
 
     //Stores the cards as a deck
-    private Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
+    private final Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
 
     //Create a empty deck for the player number
     public CardDeck(int deckNum) {
+        if (deckNum <= 0) {
+            throw new IllegalArgumentException("Deck number must be non-negative");
+        }
         this.deckNum = deckNum; //this shows which deck is being used for which player. E.g, player 1 = 1, player 2 = 2
     }
 
@@ -65,6 +68,14 @@ public class CardDeck {
     }
 
     /**
+     * Method to check if the deck is empty or not
+     * @return boolean expression. If deck is empty returns true
+     */
+    public synchronized int deckSize() {
+        return deck.size(); //either returns true or false
+    }
+
+    /**
      * Prints the cards in the deck for the deck output file 
      * @return the contents in the deck 
      */
@@ -73,4 +84,12 @@ public class CardDeck {
         System.out.println(deck);
         return deck.toString();
     }
+
+    
+}
+/**
+ * 
+ */
+public static Card moveCard { ///FINSIH THIS OFF!!!!!!!!!!!!!
+
 }

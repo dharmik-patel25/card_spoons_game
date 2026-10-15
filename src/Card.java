@@ -23,5 +23,10 @@ public class Card {
     public int getCardValue() {
         return cardValue;
     }
+
+    /*@Override ///NOT SURE IF WE NEED THIS
+    public String toString() {
+        return Integer.toString(cardValue);
+    }*/ 
     
 }

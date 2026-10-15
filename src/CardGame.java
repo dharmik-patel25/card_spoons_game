@@ -1,30 +1,40 @@
-import java.util.Scanner; //imports the scanner class
-import java.io.File;
+import java.io.File; //imports the scanner class
 import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 /**
  * Main executable class for the card game
  */
 //public class Main {
-class Main {
+public class CardGame {
     public static void main(String[] args) { //Main executable 
         Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
 
         //Get the number of players
         // int num = 0;  Is this used?
-    
-        System.out.println("Please enter the number of players: ");
-        while (!sc.hasNextInt() || sc.nextInt() <= 0) { //Validates the input if its an integer
-            System.out.println("Please enter a non-negative integer");
-            sc.next(); //discards the input and moves on
+        
+
+        int numPlayers;
+        while (true) { 
+            System.out.println("Please enter the number of players: ");
+        if (sc.hasNextInt()) {
+            numPlayers = sc.nextInt(); //reads the user input line
+
+            if (numPlayers > 0){
+                break;
+            }
         }
-        int numPlayers = sc.nextInt(); //reads the user input line
+        else {
+            sc.next();
+        }
+        System.out.println("Please enter a non-negative integer");
+
+        }
 
         //Get pack location of file
         System.out.println("Please enter location of pack to load: "); 
-        String locationOfPlayerPack = sc.nextLine(); //reads the user input line    
-
-        sc.close();
+        String locationOfPlayerPack = sc.nextLine().trim(); //reads the user input line
+        
 
         //Validation
         
