@@ -1,5 +1,8 @@
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import javax.naming.spi.DirStateFactory;
 
 /**
  * A class representing a player
@@ -54,6 +57,92 @@ public class Player implements Runnable {
         }
         return false;
     }
+
+    /**
+     * Method to convert the player's cards into a string format 
+     * @return the string version of the player's cards
+     */
+    public synchronized String playersCards() {
+        StringBuilder playerhand = new StringBuilder();
+        for (Card card:hand) { //inherits class and methods from Card class
+            if (card == null) {
+                continue; //ignore any empty card
+            }
+            if (playerhand.length() > 0) {
+                playerhand.append(' ');
+            }
+            playerhand.append(card.getCardValue());
+        }
+        return playerhand.toString();
+    }
+
+    /**
+     * Checks if the player wins if their hand has 4 cards with the same denomination
+     * @return either true or false
+     */
+    public synchronized boolean hasPlayerWon(String playerhand) {
+        //checks if the player's hand has 4 cards or not
+        /*if (.trim().length() < 4) {
+
+        }*/
+
+        int valueOfFirstCard = hand[0].getCardValue();
+        //compare the rest of the card to see if they have the same value
+        for (int i = 1; i < hand.length; i++) {
+            if (hand[i].getCardValue() != valueOfFirstCard) {
+                return false;
+            }
+        }
+        return true;    
+    }
+
+    /**
+     * This methods chooses one of the 4 cards to discard into the deck 
+     * It does this by finding its denmination according to its player number 
+     * And it discards any other card at random 
+     */
+    public synchronized int cardToDiscard() {
+        List<Integer> discardList = new ArrayList<>();
+
+        //for loop that loops through each card and adds it to the list if it is not the denomination
+        for (int i = 0; i < hand.length; i++) {
+            if (hand[i].getCardValue() != playerNum) {
+                discardList.add(i);
+            }    
+        }
+        //Randomly chooses one of the cards
+        if (!discardList.isEmpty()) {
+            int removeCard = random.nextInt(discardList.size());
+
+            return discardList.get(removeCard);
+        }
+        return random.nextInt(hand.length);
+
+
+    }
+    //NOT SURE HOW TO REMOVE THE CARD SELECTED FROM PLAYER'S HAND
+
+    /**
+     * Adds a new card to the empty position in the hand 
+     */
+    public synchronized void newCardToHand(Card card) {
+        for (int i = 0; i < hand.length; i++) {
+            if (hand[i] == null) { //finds the empty space in hand
+                hand[i] = card;
+            }
+        }
+    }
+
+    /**
+     * Writes all the actions to the file
+     */
+    public synchronized void writeToFile() {
+        //NEED TO FINISH THIS
+    }
+    
+    
+
+
 
     //Don't think any of this is necesary - I've made player a thread so main shouldn't need to call these
     // /**
