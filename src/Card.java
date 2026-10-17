@@ -24,9 +24,9 @@ public class Card {
         return cardValue;
     }
 
-    /*@Override ///NOT SURE IF WE NEED THIS
+    @Override 
     public String toString() {
         return Integer.toString(cardValue);
-    }*/ 
+    } 
     
 }
