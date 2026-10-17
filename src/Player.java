@@ -40,19 +40,21 @@ public class Player implements Runnable {
      * @see java.lang.Runnable#run()
      */
     public void run() {
-        //implement
         //First we need to create the player's output file
         try {
-            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            String path = br.readLine();
-            FileWriter fWriter = new FileWriter(path);
+            // BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            // String path = br.readLine();
+            // FileWriter fWriter = new FileWriter(path);
+            FileWriter fWriter = new FileWriter("Player" + playerNum + "_output.txt");
 
             //stores the player number and which card is in their hand 
-            fWriter.write("player " + playerNum + " initial hand " + playersCards());
+            fWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
 
             //the game continues until a player wins
             boolean win = false;
             while (win == false) {
+                System.out.println("Player " + playerNum + ": Got here!");
+
                 int discardPos = cardToDiscard();
                 Card discard = removePlayerCard(discardPos);
                 Card toDraw = null;
@@ -69,10 +71,10 @@ public class Player implements Runnable {
                 newCardToHand(toDraw); //adds the to draw card to the players hand
 
                 //Once this is done, we write the players move to their file
-                fWriter.write("player " + playerNum + " draws " + toDraw.getCardValue() + " from the deck of " + leftDeck.getdeckNum());    
+                fWriter.write("player " + playerNum + " draws " + toDraw.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
                 //new line in file
-                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum());    
-                fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
+                fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
 
                 //after each move we need to see if any player has won the game
                 if (hasPlayerWon(playersCards()) == true)
@@ -82,15 +84,17 @@ public class Player implements Runnable {
                     System.out.println("player " + playerNum + " has won");
 
                     //writes it in the file
-                    fWriter.write("player " + playerNum + " has won");
+                    fWriter.write("player " + playerNum + " has won\n");
                     fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
 
                     return;
-
                 }
             }
+
+            fWriter.close();
         } catch (Exception e) {
-            System.err.println("Unexpected error" + e.getMessage());
+            // System.err.println("Unexpected error: " + e.getMessage());
+            e.printStackTrace();
         } 
     }
 
@@ -127,43 +131,38 @@ public class Player implements Runnable {
         }
         // System.out.println("Player " + playerNum + ": Got here!");
 
-        if (checkWon() == true) {
-            //player wins
-            win();
-        }
+        // if (checkWon() == true) {
+        //     //player wins
+        //     win();
+        // }
 
-        Card buffer = leftDeck.removeCard();
+        // Card buffer = leftDeck.removeCard();
 
-        for (Card card : hand) {
-            if (card.getCardValue() != playerNum) {
-            }
-        }
+        // for (Card card : hand) {
+        //     if (card.getCardValue() != playerNum) {
+        //     }
+        // }
     }
 
-    private void win() {
-        System.out.println("Player " + playerNum + " wins!");
-        //implment
-    }
+    // private boolean checkWon() {
+    //     for (int i = 0; i < 4; i++) {
+    //         if (i == 3) {
+    //             if (hand[i].getCardValue() == hand[0].getCardValue()) {
+    //                 return true;
+    //             }
+    //         }
+    //         else {
+    //             if (hand[i].getCardValue() == hand[i+1].getCardValue()) {
+    //                 continue;
+    //             }
+    //             else {
+    //                 break;
+    //             }
+    //         }
+    //     }
 
-    private boolean checkWon() {
-        for (int i = 0; i < 4; i++) {
-            if (i == 3) {
-                if (hand[i].getCardValue() == hand[0].getCardValue()) {
-                    return true;
-                }
-            }
-            else {
-                if (hand[i].getCardValue() == hand[i+1].getCardValue()) {
-                    continue;
-                }
-                else {
-                    break;
-                }
-            }
-        }
-
-        return false;
-    }
+    //     return false;
+    // }
 
     /**
      * Adds a card to the player's hand
@@ -248,6 +247,7 @@ public class Player implements Runnable {
 
 
     }
+
     /**
      * Removes a card from the players hand
      * @return removed card
@@ -280,27 +280,4 @@ public class Player implements Runnable {
     public synchronized void writeToFile() {
         //NEED TO FINISH THIS
     }
-    
-    
-
-
-
-    //Don't think any of this is necesary - I've made player a thread so main shouldn't need to call these
-    // /**
-    //  * Getter method for the player's hand.
-    //  * Returns a clone of the array so that the array attribute can't be modified by the caller of the method
-    //  * @return a clone of the hand array
-    //  */
-    // public Card[] getHand() {
-    //     return hand.clone();
-    // }
-
-    // /**
-    //  * Getter method for the player number
-    //  * (Note - not sure if this is needed, if unused we can remove)
-    //  * @return The player number attribute
-    //  */
-    // public int getPlayerNum() {
-    //     return playerNum;
-    // }
 }

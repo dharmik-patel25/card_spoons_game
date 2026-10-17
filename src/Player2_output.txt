@@ -1,0 +1,33 @@
+player 2 initial hand 1 2 3 4
+
+player 2 draws 5 from the deck of 2
+player 2 discards the card 1 from the deck of 3
+player 2 has the current cards of 5 2 3 4
+
+player 2 draws 6 from the deck of 2
+player 2 discards the card 5 from the deck of 3
+player 2 has the current cards of 6 2 3 4
+
+player 2 draws 7 from the deck of 2
+player 2 discards the card 6 from the deck of 3
+player 2 has the current cards of 7 2 3 4
+
+player 2 draws 8 from the deck of 2
+player 2 discards the card 7 from the deck of 3
+player 2 has the current cards of 8 2 3 4
+
+player 2 draws 4 from the deck of 2
+player 2 discards the card 8 from the deck of 3
+player 2 has the current cards of 4 2 3 4
+
+player 2 draws 5 from the deck of 2
+player 2 discards the card 4 from the deck of 3
+player 2 has the current cards of 4 2 3 5
+
+player 2 draws 6 from the deck of 2
+player 2 discards the card 5 from the deck of 3
+player 2 has the current cards of 4 2 3 6
+
+player 2 draws 3 from the deck of 2
+player 2 discards the card 4 from the deck of 3
+player 2 has the cur
