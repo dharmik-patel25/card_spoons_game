@@ -86,6 +86,7 @@ public class CardDeck {
     }
 
     /**
+<<<<<<< HEAD
  * Moves a card which is a player's move
  * it first draws one card from one deck and dicards another card to another deck
  */
@@ -111,3 +112,11 @@ public class CardDeck {
     }  
 }
 
+=======
+     * 
+     */
+    //public static Card moveCard() { ///FINSIH THIS OFF!!!!!!!!!!!!!
+
+    //}   
+}
+>>>>>>> ce1ea546f26fa13f4a6013eecef8be3af0c694c5

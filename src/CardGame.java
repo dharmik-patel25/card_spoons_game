@@ -17,39 +17,45 @@ public class CardGame {
         int numPlayers;
         while (true) { 
             System.out.println("Please enter the number of players: ");
-        if (sc.hasNextInt()) {
-            numPlayers = sc.nextInt(); //reads the user input line
+            if (sc.hasNextInt()) {
+                numPlayers = sc.nextInt(); //reads the user input line
 
-            if (numPlayers > 0){
-                break;
+                if (numPlayers > 0){
+                    sc.nextLine();
+                    break;
+                }
             }
-        }
-        else {
-            sc.next();
-        }
-        System.out.println("Please enter a non-negative integer");
-
+            else {
+                sc.next();
+            }
+            System.out.println("Please enter a non-negative integer");
         }
 
         //Get pack location of file
         System.out.println("Please enter location of pack to load: "); 
-        String locationOfPlayerPack = sc.nextLine().trim(); //reads the user input line
+        String locationOfPlayerPack = sc.nextLine().trim();
         
+        sc.close();
 
         //Validation
         
-
-        //creates an array of players, assigning them a player number starting from 1
-        //note - this should work, idk, 
-        Player[] players = new Player[numPlayers];
-        for (int i = 0; i < numPlayers; i++) {
-            players[i] = new Player(i + 1);
-        }
 
         //creates an array of decks, assigning them a deck number starting from 1
         CardDeck[] decks = new CardDeck[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             decks[i] = new CardDeck(i + 1);
+        }
+
+        //creates an array of players, assigning them a player number starting from 1
+        //note - this should work, idk, 
+        Player[] players = new Player[numPlayers];
+        for (int i = 0; i < numPlayers; i++) {
+            if (i + 1 == numPlayers) {
+                players[i] = new Player(i+1, decks[i], decks[0]);
+            }
+            else {
+                players[i] = new Player(i + 1, decks[i], decks[i+1]);
+            }
         }
 
         //reads the data from the pack file, creates a card with that value, and distributes it to the player's hand / deck
@@ -77,6 +83,10 @@ public class CardGame {
         } catch (FileNotFoundException e) {
             System.out.println("Pack file not found");
             e.printStackTrace();
+        }
+
+        for (Player player:players) {
+            player.run();
         }
     }
 }
