@@ -17,24 +17,25 @@ public class CardGame {
         int numPlayers;
         while (true) { 
             System.out.println("Please enter the number of players: ");
-        if (sc.hasNextInt()) {
-            numPlayers = sc.nextInt(); //reads the user input line
+            if (sc.hasNextInt()) {
+                numPlayers = sc.nextInt(); //reads the user input line
 
-            if (numPlayers > 0){
-                break;
+                if (numPlayers > 0){
+                    sc.nextLine();
+                    break;
+                }
             }
-        }
-        else {
-            sc.next();
-        }
-        System.out.println("Please enter a non-negative integer");
-
+            else {
+                sc.next();
+            }
+            System.out.println("Please enter a non-negative integer");
         }
 
         //Get pack location of file
         System.out.println("Please enter location of pack to load: "); 
-        String locationOfPlayerPack = sc.nextLine().trim(); //reads the user input line
+        String locationOfPlayerPack = sc.nextLine().trim();
         
+        sc.close();
 
         //Validation
         

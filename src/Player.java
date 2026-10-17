@@ -26,7 +26,7 @@ public class Player implements Runnable {
             throw new IllegalArgumentException("Player number must be non-negative");
         }
         this.playerNum = playerNum;
-        
+
         this.leftDeck = leftDeck;
         this.rightDeck = rightDeck;
         this.filePath = Paths.get("Player" + playerNum + "_output.txt");
@@ -34,6 +34,31 @@ public class Player implements Runnable {
 
     public void run() {
         //implement
+        // System.out.println("Player " + playerNum + ": Got here!");
+
+        if (checkWon() == true) {
+            //player wins
+        }
+    }
+
+    private boolean checkWon() {
+        for (int i = 0; i < 4; i++) {
+            if (i == 3) {
+                if (hand[i].getCardValue() == hand[0].getCardValue()) {
+                    return true;
+                }
+            }
+            else {
+                if (hand[i].getCardValue() == hand[i+1].getCardValue()) {
+                    continue;
+                }
+                else {
+                    break;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
