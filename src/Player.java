@@ -33,12 +33,24 @@ public class Player implements Runnable {
     }
 
     public void run() {
-        //implement
         // System.out.println("Player " + playerNum + ": Got here!");
 
         if (checkWon() == true) {
             //player wins
+            win();
         }
+
+        Card buffer = leftDeck.removeCard();
+
+        for (Card card : hand) {
+            if (card.getCardValue() != playerNum) {
+            }
+        }
+    }
+
+    private void win() {
+        System.out.println("Player " + playerNum + " wins!");
+        //implment
     }
 
     private boolean checkWon() {

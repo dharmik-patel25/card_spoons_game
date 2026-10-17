@@ -1,4 +1,4 @@
-import java.io.File; //imports the scanner class
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
