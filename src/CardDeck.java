@@ -85,11 +85,10 @@ public class CardDeck {
         return deck.toString();
     }
 
-    
-}
-/**
- * 
- */
-public static Card moveCard { ///FINSIH THIS OFF!!!!!!!!!!!!!
+    /**
+     * 
+     */
+    public static Card moveCard() { ///FINSIH THIS OFF!!!!!!!!!!!!!
 
+    }   
 }

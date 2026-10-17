@@ -1,4 +1,5 @@
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -24,13 +25,11 @@ public class Player implements Runnable {
         if (playerNum <= 0) {
             throw new IllegalArgumentException("Player number must be non-negative");
         }
-
         this.playerNum = playerNum;
+        
         this.leftDeck = leftDeck;
         this.rightDeck = rightDeck;
-        this.filePath = Path.get("Player" + playerNum + "_output.txt");
-
-
+        this.filePath = Paths.get("Player" + playerNum + "_output.txt");
     }
 
     public void run() {

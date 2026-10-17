@@ -39,17 +39,22 @@ public class CardGame {
         //Validation
         
 
-        //creates an array of players, assigning them a player number starting from 1
-        //note - this should work, idk, 
-        Player[] players = new Player[numPlayers];
-        for (int i = 0; i < numPlayers; i++) {
-            players[i] = new Player(i + 1);
-        }
-
         //creates an array of decks, assigning them a deck number starting from 1
         CardDeck[] decks = new CardDeck[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             decks[i] = new CardDeck(i + 1);
+        }
+
+        //creates an array of players, assigning them a player number starting from 1
+        //note - this should work, idk, 
+        Player[] players = new Player[numPlayers];
+        for (int i = 0; i < numPlayers; i++) {
+            if (i + 1 == numPlayers) {
+                players[i] = new Player(i+1, decks[i], decks[0]);
+            }
+            else {
+                players[i] = new Player(i + 1, decks[i], decks[i+1]);
+            }
         }
 
         //reads the data from the pack file, creates a card with that value, and distributes it to the player's hand / deck
@@ -77,6 +82,10 @@ public class CardGame {
         } catch (FileNotFoundException e) {
             System.out.println("Pack file not found");
             e.printStackTrace();
+        }
+
+        for (Player player:players) {
+            player.run();
         }
     }
 }
