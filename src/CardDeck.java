@@ -86,9 +86,37 @@ public class CardDeck {
     }
 
     /**
+<<<<<<< HEAD
+ * Moves a card which is a player's move
+ * it first draws one card from one deck and dicards another card to another deck
+ */
+    public synchronized static Card moveCard(CardDeck firstDeck, CardDeck finalDeck, Card discardCard) {
+        synchronized (firstDeck) {
+            synchronized (finalDeck) {
+            Card drawCard = null;
+            if (firstDeck == null || finalDeck == null || discardCard == null) {
+                throw new IllegalArgumentException("Cannot be null");
+            }
+            if (!firstDeck.deck.isEmpty()) { //checks if the first deck is not empty
+                //draws the card
+                drawCard = firstDeck.deck.removeFirst();
+            
+                //puts the discard card at the back at final deck
+                finalDeck.deck.addLast(discardCard);
+            }
+                firstDeck.notifyAll();
+                
+                return drawCard; 
+            }   
+        }   
+    }  
+}
+
+=======
      * 
      */
     //public static Card moveCard() { ///FINSIH THIS OFF!!!!!!!!!!!!!
 
     //}   
 }
+>>>>>>> ce1ea546f26fa13f4a6013eecef8be3af0c694c5

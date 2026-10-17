@@ -1,9 +1,10 @@
+import java.io.BufferedReader;
+import java.io.FileWriter;
+import java.io.InputStreamReader;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import javax.naming.spi.DirStateFactory;
 
 /**
  * A class representing a player
@@ -29,10 +30,101 @@ public class Player implements Runnable {
 
         this.leftDeck = leftDeck;
         this.rightDeck = rightDeck;
-        this.filePath = Paths.get("Player" + playerNum + "_output.txt");
+        this.filePath = Path.of("Player" + playerNum + "_output.txt");
+
+
     }
 
+    /**    (non-Javadoc)
+     * This is for the player game in its own thread. This will then join with otehr threads for multi-threading
+     * @see java.lang.Runnable#run()
+     */
     public void run() {
+        //implement
+        //First we need to create the player's output file
+        try {
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            String path = br.readLine();
+            FileWriter fWriter = new FileWriter(path);
+
+            //stores the player number and which card is in their hand 
+            fWriter.write("player " + playerNum + " initial hand " + playersCards());
+
+            //the game continues until a player wins
+            boolean win = false;
+            while (win == false) {
+                int discardPos = cardToDiscard();
+                Card discard = removePlayerCard(discardPos);
+                Card toDraw = null;
+
+                try {
+                    toDraw = CardDeck.moveCard(leftDeck, rightDeck, discard);
+                } catch (Exception e) {
+                    newCardToHand(discard);
+                }
+
+                if (toDraw == null) { //if the card to draw is null
+                    newCardToHand(discard);
+                }
+                newCardToHand(toDraw); //adds the to draw card to the players hand
+
+                //Once this is done, we write the players move to their file
+                fWriter.write("player " + playerNum + " draws " + toDraw.getCardValue() + " from the deck of " + leftDeck.getdeckNum());    
+                //new line in file
+                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum());    
+                fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+
+                //after each move we need to see if any player has won the game
+                if (hasPlayerWon(playersCards()) == true)
+                {
+                    win = true;
+                    //prints to the terminal
+                    System.out.println("player " + playerNum + " has won");
+
+                    //writes it in the file
+                    fWriter.write("player " + playerNum + " has won");
+                    fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+
+                    return;
+
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Unexpected error" + e.getMessage());
+        } 
+    }
+
+    /**
+     * If a player wins automatically before starting the same
+     * @param card
+     * @return
+     */
+    public void automaticWin(int winner) {
+        try {
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            String path = br.readLine();
+            FileWriter fWriter = new FileWriter(path);
+
+            fWriter.write("player " + playerNum + " initial hand " + playersCards());
+
+            if (winner == playerNum) {
+                System.out.println("player " + playerNum + " has won");
+
+                //writes it in the file
+                fWriter.write("player " + playerNum + " has won");
+                fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+            }
+            else {
+                System.out.println("player " + winner + " has won");
+
+                //writes it in the file
+                fWriter.write("winner  " + playerNum + " has won");
+                fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+            }
+
+        } catch (Exception e) {
+            System.err.println("Unexpected error" + e.getMessage());
+        }
         // System.out.println("Player " + playerNum + ": Got here!");
 
         if (checkWon() == true) {
@@ -156,7 +248,20 @@ public class Player implements Runnable {
 
 
     }
-    //NOT SURE HOW TO REMOVE THE CARD SELECTED FROM PLAYER'S HAND
+    /**
+     * Removes a card from the players hand
+     * @return removed card
+     */
+    private synchronized Card removePlayerCard(int position) {
+        Card removeCard = hand[position];
+
+        if (removeCard == null) {
+            throw new IllegalArgumentException("Card position is empty");
+        }
+        hand[position] = null;
+        return removeCard;
+    }
+
 
     /**
      * Adds a new card to the empty position in the hand 
