@@ -91,7 +91,9 @@ public class CardGame {
         }
 
         for (Player player:players) {
-            player.run();
+            // player.run();
+            Thread thread = new Thread(player);
+            thread.start();
         }
     }
 }

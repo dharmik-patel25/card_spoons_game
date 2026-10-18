@@ -47,9 +47,6 @@ public class Player implements Runnable {
         try {
             System.out.println("Player " + playerNum + " got here");
 
-            // BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            // String path = br.readLine();
-            // FileWriter fWriter = new FileWriter(path);
             FileWriter fWriter = new FileWriter("Player" + playerNum + "_output.txt");
 
             //stores the player number and which card is in their hand 
@@ -58,9 +55,9 @@ public class Player implements Runnable {
             //the game continues until a player wins
             while (win.get() == false) {
 
-                if (leftDeck.getDeckSize() < 4) {
-                    wait();
-                }
+                // if (leftDeck.getDeckSize() < 4) {
+                //     wait();
+                // }
                 
                 // while (leftDeck.getDeckSize() < 4) {
                 //     wait (50);
