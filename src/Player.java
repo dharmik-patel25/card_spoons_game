@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * A class representing a player
@@ -19,6 +20,8 @@ public class Player implements Runnable {
     private final Random random = new Random(); //Used to choose which card to discard from the ones the player can 
 
     private final Path filePath; //each player writes to its own output file
+
+    static AtomicBoolean win = new AtomicBoolean(false);
 
 
     //the player is assigned a player number, starting at 1
@@ -39,9 +42,11 @@ public class Player implements Runnable {
      * This is for the player game in its own thread. This will then join with otehr threads for multi-threading
      * @see java.lang.Runnable#run()
      */
-    public void run() {
+    public synchronized void run() {
         //First we need to create the player's output file
         try {
+            System.out.println("Player " + playerNum + " got here");
+
             // BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             // String path = br.readLine();
             // FileWriter fWriter = new FileWriter(path);
@@ -51,47 +56,67 @@ public class Player implements Runnable {
             fWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
 
             //the game continues until a player wins
-            boolean win = false;
-            while (win == false) {
-                System.out.println("Player " + playerNum + ": Got here!");
+            while (win.get() == false) {
 
-                int discardPos = cardToDiscard();
-                Card discard = removePlayerCard(discardPos);
-                Card toDraw = null;
-
-                try {
-                    toDraw = CardDeck.moveCard(leftDeck, rightDeck, discard);
-                } catch (Exception e) {
-                    newCardToHand(discard);
+                if (leftDeck.getDeckSize() < 4) {
+                    wait();
                 }
+                
+                // while (leftDeck.getDeckSize() < 4) {
+                //     wait (50);
+                //     // System.out.println("Player " + playerNum + " sleeping");
+                // }
+                // if (leftDeck.getDeckSize() == 4 && rightDeck.getDeckSize() == 4) {
+                    int discardPos = cardToDiscard();
+                    Card discard = removePlayerCard(discardPos);
+                    Card toDraw = null;
 
-                if (toDraw == null) { //if the card to draw is null
-                    newCardToHand(discard);
-                }
-                newCardToHand(toDraw); //adds the to draw card to the players hand
+                    try {
+                        toDraw = CardDeck.moveCard(leftDeck, rightDeck, discard);
+                    } catch (Exception e) {
+                        newCardToHand(discard);
+                    }
 
-                //Once this is done, we write the players move to their file
-                fWriter.write("player " + playerNum + " draws " + toDraw.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
-                //new line in file
-                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
-                fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
+                    // System.out.println("Deck " + playerNum + " has size " + leftDeck.getDeckSize());
+                    // System.out.println("Deck " + (playerNum + 1) + " has size " + rightDeck.getDeckSize());
 
-                //after each move we need to see if any player has won the game
-                if (hasPlayerWon(playersCards()) == true)
-                {
-                    win = true;
-                    //prints to the terminal
-                    System.out.println("player " + playerNum + " has won");
+                    if (toDraw == null) { //if the card to draw is null
+                        newCardToHand(discard);
+                    }
+                    newCardToHand(toDraw); //adds the to draw card to the players hand
+                    int cardNum = toDraw.getCardValue();
 
-                    //writes it in the file
-                    fWriter.write("player " + playerNum + " has won\n");
-                    fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+                    //Once this is done, we write the players move to their file
+                    fWriter.write("player " + playerNum + " draws " + cardNum + " from the deck of " + leftDeck.getdeckNum() + "\n");    
+                    //new line in file
+                    fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
+                    fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
 
-                    return;
-                }
+                    //after each move we need to see if any player has won the game
+                    if (hasPlayerWon(playersCards()) == true)
+                    {
+                        win.set(true);
+                        //prints to the terminal
+                        System.out.println("player " + playerNum + " has won");
+
+                        //writes it in the file
+                        fWriter.write("player " + playerNum + " has won\n");
+                        fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
+
+                        return;
+                    }
+
+                // } else {
+                //     continue;
+                // }
+                // System.out.println("Player " + playerNum + ": Got here!");
             }
 
+            // System.out.println(leftDeck.toString());
+            // System.out.println(rightDeck.toString());
+
             fWriter.close();
+            
         } catch (Exception e) {
             // System.err.println("Unexpected error: " + e.getMessage());
             e.printStackTrace();

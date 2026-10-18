@@ -7,6 +7,7 @@ import java.util.Scanner;
  */
 //public class Main {
 public class CardGame {
+
     public static void main(String[] args) { //Main executable 
         Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
 
@@ -83,6 +84,10 @@ public class CardGame {
         } catch (FileNotFoundException e) {
             System.out.println("Pack file not found");
             e.printStackTrace();
+        }
+
+        for (CardDeck deck : decks) {
+            System.out.println("Deck " + deck.getdeckNum() + " has size " + deck.getDeckSize());
         }
 
         for (Player player:players) {

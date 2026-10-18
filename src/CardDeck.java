@@ -33,6 +33,16 @@ public class CardDeck {
         return deckNum;
     }
 
+    public int getDeckSize() {
+        int size = 0;
+
+        for (Card card: deck) {
+            size++;
+        }
+
+        return size;
+    }
+
     /**
      * Add card to the deck
      * This method has to be synchronised as decks will be used by two people, one adding an done discarding
@@ -85,28 +95,39 @@ public class CardDeck {
         return deck.toString();
     }
 
+    // public boolean waitForCard() throws InterruptedException {
+    //     while (getDeckSize() < 4) {
+    //         if (Player.win.get() == true) {
+    //             return false;
+    //         }
+    //         continue;
+    //         // wait(50);
+    //     }
+    //     return true;
+    // }
+
     /**
- * Moves a card which is a player's move
- * it first draws one card from one deck and dicards another card to another deck
- */
-    public synchronized static Card moveCard(CardDeck firstDeck, CardDeck finalDeck, Card discardCard) {
+     * Moves a card which is a player's move
+     * it first draws one card from one deck and dicards another card to another deck
+     */
+    public static Card moveCard(CardDeck firstDeck, CardDeck finalDeck, Card discardCard) {
         synchronized (firstDeck) {
             synchronized (finalDeck) {
-            Card drawCard = null;
-            if (firstDeck == null || finalDeck == null || discardCard == null) {
-                throw new IllegalArgumentException("Cannot be null");
-            }
-            if (!firstDeck.deck.isEmpty()) { //checks if the first deck is not empty
-                //draws the card
-                drawCard = firstDeck.deck.removeFirst();
-            
-                //puts the discard card at the back at final deck
-                finalDeck.deck.addLast(discardCard);
-            }
+                Card drawCard = null;
+                if (firstDeck == null || finalDeck == null || discardCard == null) {
+                    throw new IllegalArgumentException("Cannot be null");
+                }
+                if (!firstDeck.deck.isEmpty()) { //checks if the first deck is not empty
+                    //draws the card
+                    drawCard = firstDeck.deck.removeFirst();
+                
+                    //puts the discard card at the back at final deck
+                    finalDeck.deck.addLast(discardCard);
+                }
                 firstDeck.notifyAll();
                 
                 return drawCard; 
             }   
-        }   
+        } 
     }  
 }
