@@ -109,6 +109,21 @@ public class CardDeck {
         }
     }
 
+    //writes to the deckX_output.txt
+    public synchronized void writeOutput() {
+        StringBuilder content = new StringBuilder();
+        for (Card card: deck) {
+            if (content.length() > 0) {
+                content.append(" ");
+            }
+            content.append(card.getCardValue());
+        }
+        try (FileWriter write = new FileWriter("deck" + deckNum + "_output.txt"))  {
+            write.write("deck" + deckNum + "contents are " + content)
+        }
+
+    }
+
     /**
      * Moves a card which is a player's move
      * it first draws one card from one deck and dicards another card to another deck
