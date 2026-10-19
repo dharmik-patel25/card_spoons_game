@@ -103,10 +103,6 @@ public class CardGame {
             thread.start();
         }
 
-        for (CardDeck deck: decks) {
-            deck.writeOutput();
-        }
-
         
     }
     /**

@@ -135,6 +135,19 @@ public class CardDeck {
             throw new IllegalArgumentException("Cannot be null");
         }
 
+        //explain why this prevents deadlock!!!!!!!!!!!!!
+        CardDeck lockfirst;
+        CardDeck locksecond;
+
+        if (firstDeck.getdeckNum() < finalDeck.getdeckNum()) {
+            lockfirst = firstDeck;
+            locksecond = finalDeck;
+        }
+        else {
+            lockfirst = finalDeck;
+            locksecond = firstDeck;
+        }
+
         synchronized (firstDeck) {
             synchronized (finalDeck) {
                 try {
