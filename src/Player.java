@@ -36,8 +36,7 @@ public class Player implements Runnable {
      * @see java.lang.Runnable#run()
      */
     public void run() {
-        if (hasPlayerWon() == true) {
-            winner.set(playerNum);
+        if (hasPlayerWon() == true && winner.compareAndSet(0, playerNum)) {
             //prints to the terminal
             System.out.println("player " + playerNum + " has won");
         }
@@ -75,7 +74,7 @@ public class Player implements Runnable {
                 //after each move we need to see if any player has won the game
                 if (hasPlayerWon() == true)
                 {
-                    winner.set(playerNum);
+                    winner.compareAndSet(0, playerNum);
                     //prints to the terminal
                     System.out.println("player " + playerNum + " has won");
                     continue;
