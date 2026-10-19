@@ -120,7 +120,7 @@ public class CardDeck {
             content.append(card.getCardValue());
         }
         try (FileWriter write = new FileWriter("deck" + deckNum + "_output.txt"))  {
-            write.write("deck" + deckNum + "contents are " + content + "\n");
+            write.write("deck" + deckNum + " contents are " + content + "\n");
         }
 
     }

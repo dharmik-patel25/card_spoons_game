@@ -77,15 +77,14 @@ public class Player implements Runnable {
                 newCardToHand(cardDrawn); //adds the to draw card to the players hand
 
                 //Once this is done, we write the players move to their file
-                playerWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
+                playerWriter.write("player " + playerNum + " draws a " + cardDrawn.getCardValue() + " from deck " + leftDeck.getdeckNum() + "\n");    
                 //new line in file
-                playerWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
-                playerWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
+                playerWriter.write("player " + playerNum + " discards a " + discard.getCardValue() + " to deck " + rightDeck.getdeckNum() + "\n");    
+                playerWriter.write("player " + playerNum + " current hand is " + playersCards() +"\n\n");    
 
                 //after each move we need to see if any player has won the game
-                if (hasPlayerWon() == true)
+                if (hasPlayerWon() == true && winner.compareAndSet(0, playerNum))
                 {
-                    winner.compareAndSet(0, playerNum);
                     //prints to the terminal
                     System.out.println("player " + playerNum + " has won");
                     continue;
@@ -96,13 +95,13 @@ public class Player implements Runnable {
                 playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " has won\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " final hand: " + playersCards());
-                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             } else {
                 //writes it in the file
                 playerWriter.write("player " + playerNum + " has won\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
-                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             }
 
             playerWriter.close();
