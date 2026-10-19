@@ -97,18 +97,6 @@ public class CardDeck {
         return deck.toString();
     }
 
-    // public boolean waitForCard() throws InterruptedException {
-    //     while (getDeckSize() < 4) {
-    //         if (Player.win.get() == true) {
-    //             return false;
-    //         }
-    //         continue;
-    //         // wait(50);
-    //     }
-    //     return true;
-    // }
-
-
     public synchronized void waitForCard() throws InterruptedException {
         if (deck.isEmpty()) {
             wait(50);

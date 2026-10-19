@@ -9,11 +9,7 @@ import java.util.Scanner;
 public class CardGame {
 
     public static void main(String[] args) { //Main executable 
-        Scanner sc = new Scanner(System.in); //makes a scanner for the user to input 
-
-        //Get the number of players
-        // int num = 0;  Is this used?
-        
+        Scanner sc = new Scanner(System.in); //makes a scanner for the user to input         
 
         int numPlayers;
         while (true) { 
@@ -45,7 +41,6 @@ public class CardGame {
         CardDeck[] decks = new CardDeck[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             decks[i] = new CardDeck(i + 1);
-            System.out.println("Deck " + (i + 1) + " created");
         }
 
         //creates an array of players, assigning them a player number starting from 1
@@ -54,12 +49,9 @@ public class CardGame {
         for (int i = 0; i < numPlayers; i++) {
             if (i + 1 == numPlayers) {
                 players[i] = new Player(i+1, decks[i], decks[0]);
-                System.out.println("Player " + (i + 1) + " created : decks " + (i+1) + " and 1");
-
             }
             else {
                 players[i] = new Player(i + 1, decks[i], decks[i+1]);
-                System.out.println("Player " + (i + 1) + " created : decks " + (i+1) + " and " + (i+2));
             }
         }
 
@@ -95,7 +87,6 @@ public class CardGame {
         }
 
         for (Player player:players) {
-            // player.run();
             Thread thread = new Thread(player);
             thread.start();
         }
