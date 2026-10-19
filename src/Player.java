@@ -64,8 +64,6 @@ public class Player implements Runnable {
                 }
 
                 removePlayerCard(discardPos);
-                newCardToHand(cardDrawn);
-
                 newCardToHand(cardDrawn); //adds the to draw card to the players hand
 
                 //Once this is done, we write the players move to their file
@@ -154,6 +152,11 @@ public class Player implements Runnable {
      */
     public synchronized boolean hasPlayerWon() {
         //checks if the player's hand has 4 cards or not
+        for (Card card: hand) {
+            if (card == null) {
+                return false;
+            }
+        }
 
         int valueOfFirstCard = hand[0].getCardValue();
         //compare the rest of the card to see if they have the same value
@@ -209,9 +212,15 @@ public class Player implements Runnable {
      * Adds a new card to the empty position in the hand 
      */
     public synchronized void newCardToHand(Card card) {
+        if (card == null) {
+            throw new IllegalArgumentException("Card cannot be null");
+        }
+
         for (int i = 0; i < hand.length; i++) {
             if (hand[i] == null) { //finds the empty space in hand
                 hand[i] = card;
+
+                return;
             }
         }
     }
