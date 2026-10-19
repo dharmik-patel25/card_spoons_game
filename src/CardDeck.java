@@ -120,7 +120,7 @@ public class CardDeck {
             lockSecond = finalDeck;
         } else {
             lockFirst = firstDeck;
-            lockSecond = finalDeck;
+            lockSecond = firstDeck;
         }
 
         synchronized (lockFirst) {
