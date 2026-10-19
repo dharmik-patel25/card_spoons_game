@@ -134,6 +134,23 @@ public class CardGame {
             return false;
         }
         int cardCount = 0;
+        try {
+            Scanner reader = new Scanner(packfile);
+            while (reader.hasNextLine()) {
+                String nextLine = reader.nextLine().trim();
+                if (nextLine.isEmpty()) {
+                    continue; //ignores the empty line
+                }
+                cardCount++;
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Invalid pack");
+            e.printStackTrace();
+        }
+        
+
+        
         if (cardCount != 8 * numPlayers) { //8n cards
             System.out.println("Invalid pack. Card must be 8n cards. There are only " + cardCount);
             return false;
