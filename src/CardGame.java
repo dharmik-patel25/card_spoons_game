@@ -110,7 +110,7 @@ public class CardGame {
         static boolean checkPack(string location, int numPlayers) {
             File packfile = new File(location);
             if (!packFile.isFile()) {
-                System.out.println("Invalid pack")
+                System.out.println("Invalid pack");
                 return false;
             }
             int cardCount = 0;
@@ -124,7 +124,7 @@ public class CardGame {
 
 
 
-        for (Player player:players) {
+        for (Player player: players) {
             Thread thread = new Thread(player);
             thread.start();
         }
