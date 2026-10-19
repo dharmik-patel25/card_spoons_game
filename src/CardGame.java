@@ -84,10 +84,6 @@ public class CardGame {
             e.printStackTrace();
         }
 
-        for (CardDeck deck : decks) {
-            System.out.println("Deck " + deck.getdeckNum() + " has size " + deck.getDeckSize());
-        }
-
         for (Player player:players) {
             Thread thread = new Thread(player);
             thread.start();

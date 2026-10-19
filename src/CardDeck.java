@@ -87,17 +87,23 @@ public class CardDeck {
     }
 
     /**
-     * Prints the cards in the deck for the deck output file 
+     * Gets the cards from the deck
+     * Note - removes all cards, only call at end of game
      * @return the contents in the deck 
      */
-    public synchronized String printDeck() { //NOT SURE IF THIS WILL WORK!!!!
-        // return System.out.println(deck);   This doesn't work - made it print then return seperately.
-        System.out.println(deck);
-        return deck.toString();
+    public synchronized String getDeck() {
+        String contents = "";
+        for (int i = 0; i < deck.size(); i++) {
+            contents += Integer.toString(deck.removeFirst().getCardValue());
+            contents += " ";
+        }
+        // return deck.toString();
+        return contents;
     }
 
     public synchronized void waitForCard() throws InterruptedException {
-        if (deck.isEmpty()) {
+        // if (deck.isEmpty()) {
+        if (deck.size() < 4) {
             wait(50);
         }
     }
@@ -127,17 +133,21 @@ public class CardDeck {
             synchronized (lockSecond) {
                 try {
                     //draws the card
-                    Card drawCard = firstDeck.deck.removeFirst();
-                
-                    //puts the discard card at the back at final deck
-                    finalDeck.deck.addLast(discardCard);
+                    if (lockFirst.getDeckSize() >= 4) {
+                        Card drawCard = firstDeck.deck.removeFirst();
+                    
+                        //puts the discard card at the back at final deck
+                        finalDeck.deck.addLast(discardCard);
 
-                    firstDeck.notifyAll();
-                    return drawCard; 
+                        firstDeck.notifyAll();
+                        return drawCard; 
+                    }
                 } catch (Exception e) {
                     return null;
                 }
             }
         }
+
+        return null;
     }
 }

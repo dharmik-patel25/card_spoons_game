@@ -42,10 +42,11 @@ public class Player implements Runnable {
         }
         //First we need to create the player's output file
         try {
-            FileWriter fWriter = new FileWriter("player" + playerNum + "_output.txt");
+            FileWriter playerWriter = new FileWriter("player" + playerNum + "_output.txt");
+            FileWriter deckWriter = new FileWriter("deck" + playerNum + "_output.txt");
 
             //stores the player number and which card is in their hand 
-            fWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
+            playerWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
 
             //the game continues until a player wins
             while (winner.get() == 0) {
@@ -65,10 +66,10 @@ public class Player implements Runnable {
                 newCardToHand(cardDrawn); //adds the to draw card to the players hand
 
                 //Once this is done, we write the players move to their file
-                fWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
+                playerWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
                 //new line in file
-                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
-                fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
+                playerWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
+                playerWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
 
                 //after each move we need to see if any player has won the game
                 if (hasPlayerWon() == true)
@@ -81,17 +82,22 @@ public class Player implements Runnable {
             }
 
             if (winner.get() != playerNum) {
-                fWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " has won\n");
-                fWriter.write("player " + playerNum + " exits\n");
-                fWriter.write("player " + playerNum + " final hand: " + playersCards());
+                playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " has won\n");
+                playerWriter.write("player " + playerNum + " exits\n");
+                playerWriter.write("player " + playerNum + " final hand: " + playersCards());
+                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                // deckWriter.write("Test");
             } else {
                 //writes it in the file
-                fWriter.write("player " + playerNum + " has won\n");
-                fWriter.write("player " + playerNum + " exits\n");
-                fWriter.write("player " + playerNum + " has the current cards of " + playersCards());
+                playerWriter.write("player " + playerNum + " has won\n");
+                playerWriter.write("player " + playerNum + " exits\n");
+                playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
+                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                // deckWriter.write("Test");
             }
 
-            fWriter.close();
+            playerWriter.close();
+            deckWriter.close();
 
             return;
             
