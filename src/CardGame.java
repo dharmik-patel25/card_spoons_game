@@ -98,24 +98,6 @@ public class CardGame {
             }
         }
 
-        Thread[] threads = new Thread[numPlayers];
-        for (int i = 0; i < numPlayers; i++) {
-            threads[i] = new Thread(players[i]);
-            threads[i].start();
-        }
-
-        for (Thread thread: threads) {
-            thread.join();
-        }
-        for (CardDeck deck: decks) {
-            deck.writeOutput();
-        }
-
-        
-
-
-
-
         for (Player player: players) {
             Thread thread = new Thread(player);
             thread.start();
