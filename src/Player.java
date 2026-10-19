@@ -43,7 +43,7 @@ public class Player implements Runnable {
     public void run() {
         //Immediate win scenario
         if (winner.get() == playerNum) {
-            System.out.println("player " + playerNum + "wins")
+            System.out.println("player " + playerNum + "wins");
         }
 
 

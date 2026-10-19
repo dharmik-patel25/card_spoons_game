@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 
@@ -9,7 +10,7 @@ import java.util.Scanner;
 //public class Main {
 public class CardGame {
 
-    public static void main(String[] args) { //Main executable 
+    public static void main(String[] args) throws InterruptedException, IOException { //Main executable 
         Scanner sc = new Scanner(System.in); //makes a scanner for the user to input         
 
         int numPlayers;
@@ -30,10 +31,11 @@ public class CardGame {
         }
 
         //Get pack location of file
+        String locationOfPlayerPack;
         while (true) {
             System.out.println("Please enter location of pack to load: "); 
-            String locationOfPlayerPack = sc.nextLine().trim();
-            if (isValidPack(locationOfPlayerPack, numPlayers)) {
+            locationOfPlayerPack = sc.nextLine().trim();
+            if (checkPack(locationOfPlayerPack, numPlayers)) {
                 break;
             }
         }
@@ -96,6 +98,12 @@ public class CardGame {
             }
         }
 
+        Thread[] threads = new Thread[numPlayers];
+        for (int i = 0; i < numPlayers; i++) {
+            threads[i] = new Thread(players[i]);
+            threads[i].start();
+        }
+
         for (Thread thread: threads) {
             thread.join();
         }
@@ -103,23 +111,7 @@ public class CardGame {
             deck.writeOutput();
         }
 
-        /**
-         * checks if the pack exists and contains 8n cards 
-         * @return true or false
-         */
-        static boolean checkPack(string location, int numPlayers) {
-            File packfile = new File(location);
-            if (!packFile.isFile()) {
-                System.out.println("Invalid pack");
-                return false;
-            }
-            int cardCount = 0;
-            if (cardCount != 8 * numPlayers) { //8n cards
-                System.out.println("Invalid pack. Card must be 8n cards. There are only " + cardCount);
-                return false;
-            }
-            return true;
-        }
+        
 
 
 
@@ -130,5 +122,22 @@ public class CardGame {
         }
 
         
+    }
+    /**
+    * checks if the pack exists and contains 8n cards 
+    * @return true or false
+    */
+    static boolean checkPack(String location, int numPlayers) {
+        File packfile = new File(location);
+        if (!packfile.isFile()) {
+            System.out.println("Invalid pack");
+            return false;
+        }
+        int cardCount = 0;
+        if (cardCount != 8 * numPlayers) { //8n cards
+            System.out.println("Invalid pack. Card must be 8n cards. There are only " + cardCount);
+            return false;
+        }
+        return true;
     }
 }
