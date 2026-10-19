@@ -42,9 +42,10 @@ public class Player implements Runnable {
      * This is for the player game in its own thread. This will then join with otehr threads for multi-threading
      * @see java.lang.Runnable#run()
      */
-    public synchronized void run() {
+    public void run() {
         //First we need to create the player's output file
         try {
+
             System.out.println("Player " + playerNum + " got here");
 
             FileWriter fWriter = new FileWriter("Player" + playerNum + "_output.txt");
@@ -54,63 +55,55 @@ public class Player implements Runnable {
 
             //the game continues until a player wins
             while (win.get() == false) {
+            
+                int discardPos = cardToDiscard();
+                Card discard = removePlayerCard(discardPos);
+                // Card cardDrawn = null;
 
-                // if (leftDeck.getDeckSize() < 4) {
-                //     wait();
+                // try {
+                //     toDraw = CardDeck.moveCard(leftDeck, rightDeck, discard);
+                // } catch (Exception e) {
+                //     newCardToHand(discard);
                 // }
-                
-                // while (leftDeck.getDeckSize() < 4) {
-                //     wait (50);
-                //     // System.out.println("Player " + playerNum + " sleeping");
+
+                Card cardDrawn = CardDeck.moveCard(leftDeck, rightDeck, discard);
+
+                if (cardDrawn == null) {
+                    leftDeck.waitForCard();
+                    System.out.println("Player " + playerNum + " got here");
+
+                    continue;
+                }
+
+                // System.out.println("Deck " + playerNum + " has size " + leftDeck.getDeckSize());
+                // System.out.println("Deck " + (playerNum + 1) + " has size " + rightDeck.getDeckSize());
+
+                // if (cardDrawn == null) { //if the card to draw is null
+                //     newCardToHand(discard);
                 // }
-                // if (leftDeck.getDeckSize() == 4 && rightDeck.getDeckSize() == 4) {
-                    int discardPos = cardToDiscard();
-                    Card discard = removePlayerCard(discardPos);
-                    Card toDraw = null;
+                newCardToHand(cardDrawn); //adds the to draw card to the players hand
 
-                    try {
-                        toDraw = CardDeck.moveCard(leftDeck, rightDeck, discard);
-                    } catch (Exception e) {
-                        newCardToHand(discard);
-                    }
+                //Once this is done, we write the players move to their file
+                fWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
+                //new line in file
+                fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
+                fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
 
-                    // System.out.println("Deck " + playerNum + " has size " + leftDeck.getDeckSize());
-                    // System.out.println("Deck " + (playerNum + 1) + " has size " + rightDeck.getDeckSize());
+                //after each move we need to see if any player has won the game
+                if (hasPlayerWon() == true)
+                {
+                    win.set(true);
+                    //prints to the terminal
+                    System.out.println("player " + playerNum + " has won");
 
-                    if (toDraw == null) { //if the card to draw is null
-                        newCardToHand(discard);
-                    }
-                    newCardToHand(toDraw); //adds the to draw card to the players hand
-                    int cardNum = toDraw.getCardValue();
+                    //writes it in the file
+                    fWriter.write("player " + playerNum + " has won\n");
+                    fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
 
-                    //Once this is done, we write the players move to their file
-                    fWriter.write("player " + playerNum + " draws " + cardNum + " from the deck of " + leftDeck.getdeckNum() + "\n");    
-                    //new line in file
-                    fWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
-                    fWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
-
-                    //after each move we need to see if any player has won the game
-                    if (hasPlayerWon(playersCards()) == true)
-                    {
-                        win.set(true);
-                        //prints to the terminal
-                        System.out.println("player " + playerNum + " has won");
-
-                        //writes it in the file
-                        fWriter.write("player " + playerNum + " has won\n");
-                        fWriter.write("player " + playerNum + " has the current cards of " + playersCards());    
-
-                        return;
-                    }
-
-                // } else {
-                //     continue;
-                // }
-                // System.out.println("Player " + playerNum + ": Got here!");
+                    return;
+                }
+                System.out.println("Player " + playerNum + " got here");
             }
-
-            // System.out.println(leftDeck.toString());
-            // System.out.println(rightDeck.toString());
 
             fWriter.close();
             
@@ -229,7 +222,7 @@ public class Player implements Runnable {
      * Checks if the player wins if their hand has 4 cards with the same denomination
      * @return either true or false
      */
-    public synchronized boolean hasPlayerWon(String playerhand) {
+    public synchronized boolean hasPlayerWon() {
         //checks if the player's hand has 4 cards or not
         /*if (.trim().length() < 4) {
 

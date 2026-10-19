@@ -1,50 +1,65 @@
 player 4 initial hand 1 2 3 4
 
 player 4 draws 5 from the deck of 4
-player 4 discards the card 3 from the deck of 1
-player 4 has the current cards of 1 2 5 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 5 2 3 4
 
 player 4 draws 6 from the deck of 4
-player 4 discards the card 5 from the deck of 1
-player 4 has the current cards of 1 2 6 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 5 6 3 4
 
 player 4 draws 7 from the deck of 4
-player 4 discards the card 1 from the deck of 1
-player 4 has the current cards of 7 2 6 4
+player 4 discards the card 3 from the deck of 1
+player 4 has the current cards of 5 6 7 4
 
 player 4 draws 8 from the deck of 4
-player 4 discards the card 2 from the deck of 1
-player 4 has the current cards of 7 8 6 4
-
-player 4 draws 1 from the deck of 4
-player 4 discards the card 7 from the deck of 1
-player 4 has the current cards of 1 8 6 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 8 6 7 4
 
 player 4 draws 4 from the deck of 4
-player 4 discards the card 8 from the deck of 1
-player 4 has the current cards of 1 4 6 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 8 6 4 4
 
 player 4 draws 5 from the deck of 4
-player 4 discards the card 1 from the deck of 1
-player 4 has the current cards of 5 4 6 4
-
-player 4 draws 2 from the deck of 4
-player 4 discards the card 5 from the deck of 1
-player 4 has the current cards of 2 4 6 4
-
-player 4 draws 8 from the deck of 4
-player 4 discards the card 2 from the deck of 1
-player 4 has the current cards of 8 4 6 4
+player 4 discards the card 8 from the deck of 1
+player 4 has the current cards of 5 6 4 4
 
 player 4 draws 6 from the deck of 4
 player 4 discards the card 6 from the deck of 1
-player 4 has the current cards of 8 4 6 4
+player 4 has the current cards of 5 6 4 4
 
 player 4 draws 7 from the deck of 4
-player 4 discards the card 8 from the deck of 1
-player 4 has the current cards of 7 4 6 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 7 6 4 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 1 6 4 4
+
+player 4 draws 2 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 1 2 4 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 1 2 4 4
+
+player 4 draws 6 from the deck of 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 1 6 4 4
+
+player 4 draws 8 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 8 6 4 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 8 7 4 4
+
+player 4 draws 8 from the deck of 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 8 8 4 4
 
 player 4 draws 4 from the deck of 4
-player 4 discards the card 7 from the deck of 1
-player 4 has the current cards of 4 4 6 4
-
+player 4 discards the card 8 from the deck of 1
+player 4 has the current car

@@ -1,5 +1,6 @@
 import java.util.ArrayDeque; //Deque is a double-ended queue that allows for adding and removing elements from both ends
 import java.util.Deque; // a resizeable array-based implementation of Deque interface and helps to interact 
+import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * This class will be as a queue and will implement the FIFO stucture 
@@ -13,6 +14,7 @@ import java.util.Deque; // a resizeable array-based implementation of Deque inte
 
 public class CardDeck {
     private final int deckNum; //this tracks which deck is being used/looked at as each player will have a different deck
+    private final ReentrantLock lock = new ReentrantLock();
 
     //Stores the cards as a deck
     private final Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
@@ -33,7 +35,7 @@ public class CardDeck {
         return deckNum;
     }
 
-    public int getDeckSize() {
+    public synchronized int getDeckSize() {
         int size = 0;
 
         for (Card card: deck) {
@@ -106,28 +108,49 @@ public class CardDeck {
     //     return true;
     // }
 
+
+    public synchronized void waitForCard() throws InterruptedException {
+        if (deck.isEmpty()) {
+            wait(50);
+        }
+    }
+
     /**
      * Moves a card which is a player's move
      * it first draws one card from one deck and dicards another card to another deck
      */
     public static Card moveCard(CardDeck firstDeck, CardDeck finalDeck, Card discardCard) {
-        synchronized (firstDeck) {
-            synchronized (finalDeck) {
-                Card drawCard = null;
-                if (firstDeck == null || finalDeck == null || discardCard == null) {
-                    throw new IllegalArgumentException("Cannot be null");
-                }
-                if (!firstDeck.deck.isEmpty()) { //checks if the first deck is not empty
+
+        if (firstDeck == null || finalDeck == null || discardCard == null) {
+            throw new IllegalArgumentException("Cannot be null");
+        }
+
+        CardDeck lockFirst;
+        CardDeck lockSecond;
+
+        if (firstDeck.getdeckNum() < finalDeck.getdeckNum()) {
+            lockFirst = firstDeck;
+            lockSecond = finalDeck;
+        } else {
+            lockFirst = firstDeck;
+            lockSecond = finalDeck;
+        }
+
+        synchronized (lockFirst) {
+            synchronized (lockSecond) {
+                try {
                     //draws the card
-                    drawCard = firstDeck.deck.removeFirst();
+                    Card drawCard = firstDeck.deck.removeFirst();
                 
                     //puts the discard card at the back at final deck
                     finalDeck.deck.addLast(discardCard);
+
+                    firstDeck.notifyAll();
+                    return drawCard; 
+                } catch (Exception e) {
+                    return null;
                 }
-                firstDeck.notifyAll();
-                
-                return drawCard; 
-            }   
-        } 
-    }  
+            }
+        }
+    }
 }
