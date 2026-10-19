@@ -1,6 +1,5 @@
 import java.util.ArrayDeque; //Deque is a double-ended queue that allows for adding and removing elements from both ends
 import java.util.Deque; // a resizeable array-based implementation of Deque interface and helps to interact 
-import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * This class will be as a queue and will implement the FIFO stucture 
@@ -14,7 +13,6 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class CardDeck {
     private final int deckNum; //this tracks which deck is being used/looked at as each player will have a different deck
-    private final ReentrantLock lock = new ReentrantLock();
 
     //Stores the cards as a deck
     private final Deque<Card> deck = new ArrayDeque<>(); //cards is the deck
@@ -58,6 +56,7 @@ public class CardDeck {
         }
 
         deck.addLast(card); //adding the card to the deck at the bottom. 
+        notifyAll();
     }
 
     /**
