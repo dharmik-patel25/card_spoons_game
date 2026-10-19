@@ -94,7 +94,8 @@ public class CardDeck {
      */
     public synchronized String getDeck() {
         String contents = "";
-        for (int i = 0; i < deck.size(); i++) {
+        int size = deck.size();
+        for (int i = 0; i < size; i++) {
             contents += Integer.toString(deck.removeFirst().getCardValue());
             contents += " ";
         }
@@ -129,7 +130,7 @@ public class CardDeck {
                         //puts the discard card at the back at final deck
                         finalDeck.deck.addLast(discardCard);
 
-                        firstDeck.notifyAll();
+                        // firstDeck.notifyAll();
                         return drawCard; 
                     }
                 } catch (Exception e) {
