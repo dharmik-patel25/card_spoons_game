@@ -1,1 +1,1 @@
-deck 3 contents: 2 3 3 3 
+deck 3 contents: 8 5 7 3 

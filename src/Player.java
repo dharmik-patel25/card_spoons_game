@@ -1,4 +1,5 @@
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -61,35 +62,8 @@ public class Player implements Runnable {
 
             //the game continues until a player wins
             while (winner.get() == 0) {
-            
-                int discardPos = cardToDiscard();
-                // Card discard = getCard(discardPos);
-                Card discard = hand[discardPos];
-
-                Card cardDrawn = CardDeck.moveCard(leftDeck, rightDeck, discard);
-
-                if (cardDrawn == null) {
-                    leftDeck.waitForCard();
-                    continue;
-                }
-
-                removePlayerCard(discardPos);
-                newCardToHand(cardDrawn); //adds the to draw card to the players hand
-
-                //Once this is done, we write the players move to their file
-                playerWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
-                //new line in file
-                playerWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
-                playerWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
-
-                //after each move we need to see if any player has won the game
-                if (hasPlayerWon() == true)
-                {
-                    winner.compareAndSet(0, playerNum);
-                    //prints to the terminal
-                    System.out.println("player " + playerNum + " has won");
-                    continue;
-                }
+                // performs player turn on loop - made its own function in order to test this functionality
+                doPlayerTurn(playerWriter, deckWriter);
             }
 
             if (winner.get() != playerNum) {
@@ -116,12 +90,51 @@ public class Player implements Runnable {
     }
 
     /**
+     * Performs one player turn, drawing a card, discarding another, writing to the file and checking for a win. 
+     * In it's own function in order to test this action
+     */
+    boolean doPlayerTurn(FileWriter playerWriter, FileWriter deckWriter) throws IOException, InterruptedException{
+        int discardPos = cardToDiscard();
+        // Card discard = getCard(discardPos);
+        Card discard = hand[discardPos];
+
+        Card cardDrawn = CardDeck.moveCard(leftDeck, rightDeck, discard);
+
+        if (cardDrawn == null) {
+            leftDeck.waitForCard();
+            // continue;
+            return false;
+        }
+
+        removePlayerCard(discardPos);
+        newCardToHand(cardDrawn); //adds the to draw card to the players hand
+
+        //Once this is done, we write the players move to their file
+        playerWriter.write("player " + playerNum + " draws " + cardDrawn.getCardValue() + " from the deck of " + leftDeck.getdeckNum() + "\n");    
+        //new line in file
+        playerWriter.write("player " + playerNum + " discards the card " + discard.getCardValue() + " from the deck of " + rightDeck.getdeckNum() + "\n");    
+        playerWriter.write("player " + playerNum + " has the current cards of " + playersCards() +"\n\n");    
+
+        //after each move we need to see if any player has won the game
+        if (hasPlayerWon() == true)
+        {
+            winner.compareAndSet(0, playerNum);
+            //prints to the terminal
+            System.out.println("player " + playerNum + " has won");
+            // continue;
+            return true;
+        }
+        return true;
+    }
+    
+
+    /**
      * Adds a card to the player's hand
      * The card will be added to the first free space in the player's hand, without considering order of the cards
      * @param card the card to be added to the player's hand
      * @return Returns true if the card is sucesfully added, false if not
      */
-    public synchronized boolean addCard(Card card) {
+    synchronized boolean addCard(Card card) {
         if (card == null) {
             throw new IllegalArgumentException("A card cannot be null");
         }
@@ -134,6 +147,10 @@ public class Player implements Runnable {
             }
         }
         return false;
+    }
+
+    public synchronized Card[] getPlayerHand() {
+        return hand.clone();
     }
 
     /**
