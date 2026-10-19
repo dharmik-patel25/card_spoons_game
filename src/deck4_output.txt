@@ -1,1 +1,1 @@
-deck 4 contents: 9 19 
+deck 4 contents: 6 4 5 

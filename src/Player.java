@@ -87,14 +87,12 @@ public class Player implements Runnable {
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " final hand: " + playersCards());
                 deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
-                // deckWriter.write("Test");
             } else {
                 //writes it in the file
                 playerWriter.write("player " + playerNum + " has won\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
                 deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
-                // deckWriter.write("Test");
             }
 
             playerWriter.close();
