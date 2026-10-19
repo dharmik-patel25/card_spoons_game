@@ -1,0 +1,101 @@
+player 7 initial hand 2 5 8 11
+
+player 7 draws 14 from the deck of 7
+player 7 discards the card 8 from the deck of 8
+player 7 has the current cards of 2 5 14 11
+
+player 7 draws 17 from the deck of 7
+player 7 discards the card 11 from the deck of 8
+player 7 has the current cards of 2 5 14 17
+
+player 7 draws 20 from the deck of 7
+player 7 discards the card 2 from the deck of 8
+player 7 has the current cards of 20 5 14 17
+
+player 7 draws 23 from the deck of 7
+player 7 discards the card 14 from the deck of 8
+player 7 has the current cards of 20 5 23 17
+
+player 7 draws 11 from the deck of 7
+player 7 discards the card 17 from the deck of 8
+player 7 has the current cards of 20 5 23 11
+
+player 7 draws 14 from the deck of 7
+player 7 discards the card 20 from the deck of 8
+player 7 has the current cards of 14 5 23 11
+
+player 7 draws 17 from the deck of 7
+player 7 discards the card 14 from the deck of 8
+player 7 has the current cards of 17 5 23 11
+
+player 7 draws 8 from the deck of 7
+player 7 discards the card 11 from the deck of 8
+player 7 has the current cards of 17 5 23 8
+
+player 7 draws 20 from the deck of 7
+player 7 discards the card 8 from the deck of 8
+player 7 has the current cards of 17 5 23 20
+
+player 7 draws 2 from the deck of 7
+player 7 discards the card 5 from the deck of 8
+player 7 has the current cards of 17 2 23 20
+
+player 7 draws 23 from the deck of 7
+player 7 discards the card 23 from the deck of 8
+player 7 has the current cards of 17 2 23 20
+
+player 7 draws 5 from the deck of 7
+player 7 discards the card 20 from the deck of 8
+player 7 has the current cards of 17 2 23 5
+
+player 7 draws 11 from the deck of 7
+player 7 discards the card 17 from the deck of 8
+player 7 has the current cards of 11 2 23 5
+
+player 7 draws 17 from the deck of 7
+player 7 discards the card 11 from the deck of 8
+player 7 has the current cards of 17 2 23 5
+
+player 7 draws 2 from the deck of 7
+player 7 discards the card 5 from the deck of 8
+player 7 has the current cards of 17 2 23 2
+
+player 7 draws 14 from the deck of 7
+player 7 discards the card 2 from the deck of 8
+player 7 has the current cards of 17 2 23 14
+
+player 7 draws 8 from the deck of 7
+player 7 discards the card 23 from the deck of 8
+player 7 has the current cards of 17 2 8 14
+
+player 7 draws 10 from the deck of 7
+player 7 discards the card 2 from the deck of 8
+player 7 has the current cards of 17 10 8 14
+
+player 7 draws 20 from the deck of 7
+player 7 discards the card 14 from the deck of 8
+player 7 has the current cards of 17 10 8 20
+
+player 7 draws 16 from the deck of 7
+player 7 discards the card 20 from the deck of 8
+player 7 has the current cards of 17 10 8 16
+
+player 7 draws 19 from the deck of 7
+player 7 discards the card 8 from the deck of 8
+player 7 has the current cards of 17 10 19 16
+
+player 7 draws 23 from the deck of 7
+player 7 discards the card 10 from the deck of 8
+player 7 has the current cards of 17 23 19 16
+
+player 7 draws 7 from the deck of 7
+player 7 discards the card 19 from the deck of 8
+player 7 has the current cards of 17 23 7 16
+
+player 7 draws 13 from the deck of 7
+player 7 discards the card 16 from the deck of 8
+player 7 has the current cards of 17 23 7 13
+
+player 4 has informed player 7 that player 4 has won
+player 7 exits
+player 7 final hand: 17 23 7 13

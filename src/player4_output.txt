@@ -1,0 +1,93 @@
+player 4 initial hand 1 4 7 10
+
+player 4 draws 13 from the deck of 4
+player 4 discards the card 1 from the deck of 5
+player 4 has the current cards of 13 4 7 10
+
+player 4 draws 16 from the deck of 4
+player 4 discards the card 10 from the deck of 5
+player 4 has the current cards of 13 4 7 16
+
+player 4 draws 19 from the deck of 4
+player 4 discards the card 13 from the deck of 5
+player 4 has the current cards of 19 4 7 16
+
+player 4 draws 22 from the deck of 4
+player 4 discards the card 16 from the deck of 5
+player 4 has the current cards of 19 4 7 22
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 19 from the deck of 5
+player 4 has the current cards of 4 4 7 22
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 7 from the deck of 5
+player 4 has the current cards of 4 4 1 22
+
+player 4 draws 10 from the deck of 4
+player 4 discards the card 22 from the deck of 5
+player 4 has the current cards of 4 4 1 10
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 10 from the deck of 5
+player 4 has the current cards of 4 4 1 7
+
+player 4 draws 22 from the deck of 4
+player 4 discards the card 7 from the deck of 5
+player 4 has the current cards of 4 4 1 22
+
+player 4 draws 13 from the deck of 4
+player 4 discards the card 1 from the deck of 5
+player 4 has the current cards of 4 4 13 22
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 22 from the deck of 5
+player 4 has the current cards of 4 4 13 4
+
+player 4 draws 16 from the deck of 4
+player 4 discards the card 13 from the deck of 5
+player 4 has the current cards of 4 4 16 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 16 from the deck of 5
+player 4 has the current cards of 4 4 1 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 1 from the deck of 5
+player 4 has the current cards of 4 4 7 4
+
+player 4 draws 19 from the deck of 4
+player 4 discards the card 7 from the deck of 5
+player 4 has the current cards of 4 4 19 4
+
+player 4 draws 19 from the deck of 4
+player 4 discards the card 19 from the deck of 5
+player 4 has the current cards of 4 4 19 4
+
+player 4 draws 10 from the deck of 4
+player 4 discards the card 19 from the deck of 5
+player 4 has the current cards of 4 4 10 4
+
+player 4 draws 13 from the deck of 4
+player 4 discards the card 10 from the deck of 5
+player 4 has the current cards of 4 4 13 4
+
+player 4 draws 16 from the deck of 4
+player 4 discards the card 13 from the deck of 5
+player 4 has the current cards of 4 4 16 4
+
+player 4 draws 22 from the deck of 4
+player 4 discards the card 16 from the deck of 5
+player 4 has the current cards of 4 4 22 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 22 from the deck of 5
+player 4 has the current cards of 4 4 7 4
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 7 from the deck of 5
+player 4 has the current cards of 4 4 4 4
+
+player 4 has won
+player 4 exits
+player 4 has the current cards of 4 4 4 4
