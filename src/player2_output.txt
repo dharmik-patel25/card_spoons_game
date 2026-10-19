@@ -20,62 +20,58 @@ player 2 draws 3 from the deck of 2
 player 2 discards the card 3 from the deck of 3
 player 2 has the current cards of 1 2 3 8
 
-player 2 draws 4 from the deck of 2
+player 2 draws 2 from the deck of 2
+player 2 discards the card 1 from the deck of 3
+player 2 has the current cards of 2 2 3 8
+
+player 2 draws 5 from the deck of 2
 player 2 discards the card 8 from the deck of 3
-player 2 has the current cards of 1 2 3 4
+player 2 has the current cards of 2 2 3 5
 
 player 2 draws 6 from the deck of 2
 player 2 discards the card 3 from the deck of 3
-player 2 has the current cards of 1 2 6 4
-
-player 2 draws 2 from the deck of 2
-player 2 discards the card 1 from the deck of 3
-player 2 has the current cards of 2 2 6 4
-
-player 2 draws 5 from the deck of 2
-player 2 discards the card 6 from the deck of 3
-player 2 has the current cards of 2 2 5 4
-
-player 2 draws 7 from the deck of 2
-player 2 discards the card 4 from the deck of 3
-player 2 has the current cards of 2 2 5 7
+player 2 has the current cards of 2 2 6 5
 
 player 2 draws 8 from the deck of 2
-player 2 discards the card 5 from the deck of 3
-player 2 has the current cards of 2 2 8 7
-
-player 2 draws 5 from the deck of 2
-player 2 discards the card 8 from the deck of 3
-player 2 has the current cards of 2 2 5 7
+player 2 discards the card 6 from the deck of 3
+player 2 has the current cards of 2 2 8 5
 
 player 2 draws 3 from the deck of 2
 player 2 discards the card 5 from the deck of 3
-player 2 has the current cards of 2 2 3 7
+player 2 has the current cards of 2 2 8 3
 
-player 2 draws 8 from the deck of 2
+player 2 draws 7 from the deck of 2
+player 2 discards the card 8 from the deck of 3
+player 2 has the current cards of 2 2 7 3
+
+player 2 draws 4 from the deck of 2
+player 2 discards the card 7 from the deck of 3
+player 2 has the current cards of 2 2 4 3
+
+player 2 draws 5 from the deck of 2
+player 2 discards the card 4 from the deck of 3
+player 2 has the current cards of 2 2 5 3
+
+player 2 draws 7 from the deck of 2
 player 2 discards the card 3 from the deck of 3
-player 2 has the current cards of 2 2 8 7
+player 2 has the current cards of 2 2 5 7
 
 player 2 draws 2 from the deck of 2
 player 2 discards the card 7 from the deck of 3
+player 2 has the current cards of 2 2 5 2
+
+player 2 draws 5 from the deck of 2
+player 2 discards the card 5 from the deck of 3
+player 2 has the current cards of 2 2 5 2
+
+player 2 draws 8 from the deck of 2
+player 2 discards the card 5 from the deck of 3
 player 2 has the current cards of 2 2 8 2
 
 player 2 draws 6 from the deck of 2
 player 2 discards the card 8 from the deck of 3
 player 2 has the current cards of 2 2 6 2
 
-player 2 draws 7 from the deck of 2
-player 2 discards the card 6 from the deck of 3
-player 2 has the current cards of 2 2 7 2
-
-player 2 draws 6 from the deck of 2
-player 2 discards the card 7 from the deck of 3
-player 2 has the current cards of 2 2 6 2
-
-player 2 draws 7 from the deck of 2
-player 2 discards the card 6 from the deck of 3
-player 2 has the current cards of 2 2 7 2
-
 player 3 has informed player 2 that player 3 has won
 player 2 exits
-player 2 final hand: 2 2 7 2
+player 2 final hand: 2 2 6 2

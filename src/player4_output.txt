@@ -5,69 +5,73 @@ player 4 discards the card 3 from the deck of 1
 player 4 has the current cards of 1 2 5 4
 
 player 4 draws 6 from the deck of 4
-player 4 discards the card 5 from the deck of 1
-player 4 has the current cards of 1 2 6 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 1 6 5 4
 
 player 4 draws 7 from the deck of 4
 player 4 discards the card 1 from the deck of 1
-player 4 has the current cards of 7 2 6 4
+player 4 has the current cards of 7 6 5 4
 
 player 4 draws 8 from the deck of 4
-player 4 discards the card 2 from the deck of 1
-player 4 has the current cards of 7 8 6 4
-
-player 4 draws 4 from the deck of 4
-player 4 discards the card 8 from the deck of 1
-player 4 has the current cards of 7 4 6 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 7 6 8 4
 
 player 4 draws 1 from the deck of 4
 player 4 discards the card 7 from the deck of 1
-player 4 has the current cards of 1 4 6 4
+player 4 has the current cards of 1 6 8 4
 
 player 4 draws 5 from the deck of 4
-player 4 discards the card 6 from the deck of 1
-player 4 has the current cards of 1 4 5 4
+player 4 discards the card 8 from the deck of 1
+player 4 has the current cards of 1 6 5 4
 
 player 4 draws 6 from the deck of 4
 player 4 discards the card 5 from the deck of 1
-player 4 has the current cards of 1 4 6 4
+player 4 has the current cards of 1 6 6 4
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 4 6 6 4
 
 player 4 draws 7 from the deck of 4
 player 4 discards the card 6 from the deck of 1
-player 4 has the current cards of 1 4 7 4
+player 4 has the current cards of 4 7 6 4
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 4 7 4 4
+
+player 4 draws 5 from the deck of 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 4 5 4 4
+
+player 4 draws 6 from the deck of 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 4 6 4 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 4 7 4 4
 
 player 4 draws 8 from the deck of 4
 player 4 discards the card 7 from the deck of 1
-player 4 has the current cards of 1 4 8 4
+player 4 has the current cards of 4 8 4 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 8 from the deck of 1
+player 4 has the current cards of 4 1 4 4
+
+player 4 draws 8 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 4 8 4 4
 
 player 4 draws 2 from the deck of 4
-player 4 discards the card 1 from the deck of 1
-player 4 has the current cards of 2 4 8 4
-
-player 4 draws 4 from the deck of 4
-player 4 discards the card 2 from the deck of 1
-player 4 has the current cards of 4 4 8 4
-
-player 4 draws 5 from the deck of 4
 player 4 discards the card 8 from the deck of 1
-player 4 has the current cards of 4 4 5 4
-
-player 4 draws 7 from the deck of 4
-player 4 discards the card 5 from the deck of 1
-player 4 has the current cards of 4 4 7 4
-
-player 4 draws 8 from the deck of 4
-player 4 discards the card 7 from the deck of 1
-player 4 has the current cards of 4 4 8 4
+player 4 has the current cards of 4 2 4 4
 
 player 4 draws 6 from the deck of 4
-player 4 discards the card 8 from the deck of 1
-player 4 has the current cards of 4 4 6 4
-
-player 4 draws 1 from the deck of 4
-player 4 discards the card 6 from the deck of 1
-player 4 has the current cards of 4 4 1 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 4 6 4 4
 
 player 3 has informed player 4 that player 3 has won
 player 4 exits
-player 4 final hand: 4 4 1 4
+player 4 final hand: 4 6 4 4
