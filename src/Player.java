@@ -31,11 +31,22 @@ public class Player implements Runnable {
         this.rightDeck = rightDeck;
     }
 
+    //getter method to get the player number
+    public int getPlayerNum() {
+        return playerNum;
+    }
+
     /**    (non-Javadoc)
      * This is for the player game in its own thread. This will then join with otehr threads for multi-threading
      * @see java.lang.Runnable#run()
      */
     public void run() {
+        //Immediate win scenario
+        if (winner.get() == playerNum) {
+            System.out.println("player " + playerNum + "wins")
+        }
+
+
         if (hasPlayerWon() == true && winner.compareAndSet(0, playerNum)) {
             //prints to the terminal
             System.out.println("player " + playerNum + " has won");
@@ -46,7 +57,7 @@ public class Player implements Runnable {
             FileWriter deckWriter = new FileWriter("deck" + playerNum + "_output.txt");
 
             //stores the player number and which card is in their hand 
-            playerWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
+            playerWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n");
 
             //the game continues until a player wins
             while (winner.get() == 0) {

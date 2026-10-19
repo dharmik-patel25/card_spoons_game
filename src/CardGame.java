@@ -30,9 +30,13 @@ public class CardGame {
         }
 
         //Get pack location of file
-        System.out.println("Please enter location of pack to load: "); 
-        String locationOfPlayerPack = sc.nextLine().trim();
-        
+        while (true) {
+            System.out.println("Please enter location of pack to load: "); 
+            String locationOfPlayerPack = sc.nextLine().trim();
+            if (isValidPack(locationOfPlayerPack, numPlayers)) {
+                break;
+            }
+        }
         sc.close();
 
         //Validation
@@ -83,9 +87,48 @@ public class CardGame {
             e.printStackTrace();
         }
 
-        for (Player player:players) {
+
+        //checks for an immediate win 
+        for (Player player: players) {
+            if (player.hasPlayerWon()) {
+                Player.winner.compareAndSet(0, player.getPlayerNum());
+                break;
+            }
+        }
+
+        for (Thread thread: threads) {
+            thread.join();
+        }
+        for (CardDeck deck: decks) {
+            deck.writeOutput();
+        }
+
+        /**
+         * checks if the pack exists and contains 8n cards 
+         * @return true or false
+         */
+        static boolean checkPack(string location, int numPlayers) {
+            File packfile = new File(location);
+            if (!packFile.isFile()) {
+                System.out.println("Invalid pack");
+                return false;
+            }
+            int cardCount = 0;
+            if (cardCount != 8 * numPlayers) { //8n cards
+                System.out.println("Invalid pack. Card must be 8n cards. There are only " + cardCount);
+                return false;
+            }
+            return true;
+        }
+
+
+
+
+        for (Player player: players) {
             Thread thread = new Thread(player);
             thread.start();
         }
+
+        
     }
 }
