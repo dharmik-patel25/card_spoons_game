@@ -125,16 +125,16 @@ public class CardGame {
                 }
                 cardCount++;
             }
-
+            reader.close();
         } catch (FileNotFoundException e) {
-            System.out.println("Invalid pack");
+            System.out.println("Invalid pack: pack not found");
             e.printStackTrace();
         }
         
 
         
         if (cardCount != 8 * numPlayers) { //8n cards
-            System.out.println("Invalid pack. Card must be 8n cards. There are only " + cardCount);
+            System.out.println("Invalid pack: pack must contain " + 8*numPlayers + " cards, but there are " + cardCount + " in this pack.");
             return false;
         }
         return true;
