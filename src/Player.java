@@ -50,7 +50,7 @@ public class Player implements Runnable {
 
         if (hasPlayerWon() == true && winner.compareAndSet(0, playerNum)) {
             //prints to the terminal
-            System.out.println("player " + playerNum + " has won");
+            System.out.println("player " + playerNum + " wins");
         }
         //First we need to create the player's output file
         try {
@@ -67,16 +67,16 @@ public class Player implements Runnable {
             }
 
             if (winner.get() != playerNum) {
-                playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " has won\n");
+                playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " final hand: " + playersCards());
-                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             } else {
                 //writes it in the file
-                playerWriter.write("player " + playerNum + " has won\n");
+                playerWriter.write("player " + playerNum + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
-                deckWriter.write("deck " + playerNum + " contents: " + leftDeck.getDeck());
+                deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             }
 
             playerWriter.close();

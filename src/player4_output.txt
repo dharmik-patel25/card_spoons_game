@@ -1,4 +1,5 @@
 player 4 initial hand 1 2 3 4
+<<<<<<< HEAD
 
 player 4 draws 5 from the deck of 4
 player 4 discards the card 1 from the deck of 1
@@ -67,3 +68,64 @@ player 4 has the current cards of 4 4 1 4
 player 2 has informed player 4 that player 2 has won
 player 4 exits
 player 4 final hand: 4 4 1 4
+=======
+player 4 draws 5 from the deck of 4
+player 4 discards the card 3 from the deck of 1
+player 4 has the current cards of 1 2 5 4
+
+player 4 draws 6 from the deck of 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 1 6 5 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 1 7 5 4
+
+player 4 draws 8 from the deck of 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 1 7 8 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 8 from the deck of 1
+player 4 has the current cards of 1 7 1 4
+
+player 4 draws 2 from the deck of 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 1 2 1 4
+
+player 4 draws 5 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 1 2 5 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 2 from the deck of 1
+player 4 has the current cards of 1 7 5 4
+
+player 4 draws 6 from the deck of 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 1 7 6 4
+
+player 4 draws 1 from the deck of 4
+player 4 discards the card 7 from the deck of 1
+player 4 has the current cards of 1 1 6 4
+
+player 4 draws 4 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 1 4 6 4
+
+player 4 draws 5 from the deck of 4
+player 4 discards the card 6 from the deck of 1
+player 4 has the current cards of 1 4 5 4
+
+player 4 draws 7 from the deck of 4
+player 4 discards the card 5 from the deck of 1
+player 4 has the current cards of 1 4 7 4
+
+player 4 draws 8 from the deck of 4
+player 4 discards the card 1 from the deck of 1
+player 4 has the current cards of 8 4 7 4
+
+player 3 has informed player 4 that player 3 has won
+player 4 exits
+player 4 final hand: 8 4 7 4
+>>>>>>> c9dc57cd7bb5c155c4d4ef197cc18f61a92d6835
