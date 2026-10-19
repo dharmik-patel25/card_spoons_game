@@ -43,7 +43,7 @@ public class Player implements Runnable {
     public void run() {
         //Immediate win scenario
         if (winner.get() == playerNum) {
-            System.out.println("player " + playerNum + "wins");
+            System.out.println("player " + playerNum + " wins");
         }
 
 
@@ -57,7 +57,7 @@ public class Player implements Runnable {
             FileWriter deckWriter = new FileWriter("deck" + playerNum + "_output.txt");
 
             //stores the player number and which card is in their hand 
-            playerWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n");
+            playerWriter.write("player " + playerNum + " initial hand " + playersCards() + "\n\n");
 
             //the game continues until a player wins
             while (winner.get() == 0) {
