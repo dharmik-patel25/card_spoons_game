@@ -119,4 +119,10 @@ public class CardDeckTests {
         assertThrows(IllegalArgumentException.class, () -> deck.addCard(null));
     }
 
+    @Test
+    void cardHoldsValue() {
+        Card card = new Card(1);
+        assertEquals(card.getCardValue(), 1);
+    }
+
 }
