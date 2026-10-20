@@ -37,6 +37,10 @@ public class Player implements Runnable {
         return playerNum;
     }
 
+    public int getWinner() {
+        return winner.get();
+    }
+
     /**    (non-Javadoc)
      * This is for the player game in its own thread. This will then join with otehr threads for multi-threading
      * @see java.lang.Runnable#run()
@@ -63,20 +67,23 @@ public class Player implements Runnable {
             //the game continues until a player wins
             while (winner.get() == 0) {
                 // performs player turn on loop - made its own function in order to test this functionality
-                doPlayerTurn(playerWriter, deckWriter);
+                if (!doPlayerTurn(playerWriter, deckWriter)) {
+                    leftDeck.waitForCard();
+                    continue;
+                }
             }
 
             if (winner.get() != playerNum) {
                 playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " final hand: " + playersCards());
-                deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
+                // deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             } else {
                 //writes it in the file
                 playerWriter.write("player " + playerNum + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
-                deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
+                // deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             }
 
             playerWriter.close();
@@ -101,7 +108,7 @@ public class Player implements Runnable {
         Card cardDrawn = CardDeck.moveCard(leftDeck, rightDeck, discard);
 
         if (cardDrawn == null) {
-            leftDeck.waitForCard();
+            // leftDeck.waitForCard();
             // continue;
             return false;
         }
@@ -210,12 +217,10 @@ public class Player implements Runnable {
         //Randomly chooses one of the cards
         if (!discardList.isEmpty()) {
             int removeCard = random.nextInt(discardList.size());
-
             return discardList.get(removeCard);
         }
+
         return random.nextInt(hand.length);
-
-
     }
 
     /**

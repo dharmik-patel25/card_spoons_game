@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-deck 1 contents: 7 7 8 
-=======
-deck 1 contents: 6 5 1 
->>>>>>> c9dc57cd7bb5c155c4d4ef197cc18f61a92d6835
+deck1 contents: 8 5 8 1 7 6
