@@ -2,6 +2,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
+import java.util.ArrayList;
+
 
 
 /**
@@ -98,12 +100,20 @@ public class CardGame {
             }
         }
 
-        for (Player player: players) {
+        ArrayList<Thread> threads = new ArrayList<>();
+        for (Player player : players) {
             Thread thread = new Thread(player);
+            threads.add(thread);
             thread.start();
         }
 
-        
+        for (Thread thread : threads) {
+            thread.join();
+        }
+
+        for (CardDeck deck : decks) {
+            deck.writeDeckFile();
+        }
     }
     /**
     * checks if the pack exists and contains 8n cards 
