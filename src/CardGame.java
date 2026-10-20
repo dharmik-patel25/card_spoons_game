@@ -17,6 +17,7 @@ public class CardGame {
 
         int numPlayers;
         while (true) { 
+            // gets the number of players, validating the input
             System.out.println("Please enter the number of players: ");
             if (sc.hasNextInt()) {
                 numPlayers = sc.nextInt(); //reads the user input line
@@ -37,14 +38,13 @@ public class CardGame {
         while (true) {
             System.out.println("Please enter location of pack to load: "); 
             locationOfPlayerPack = sc.nextLine().trim();
+            
+            // validates input
             if (checkPack(locationOfPlayerPack, numPlayers)) {
                 break;
             }
         }
-        sc.close();
-
-        //Validation
-        
+        sc.close();        
 
         //creates an array of decks, assigning them a deck number starting from 1
         CardDeck[] decks = new CardDeck[numPlayers];
@@ -53,7 +53,6 @@ public class CardGame {
         }
 
         //creates an array of players, assigning them a player number starting from 1
-        //note - this should work, idk, 
         Player[] players = new Player[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
             if (i + 1 == numPlayers) {
@@ -64,17 +63,14 @@ public class CardGame {
             }
         }
 
-        //reads the data from the pack file, creates a card with that value, and distributes it to the player's hand / deck
-        //note - idk if this works! Not sure how to test yet
+        //reads the data from the pack file, creates a card with that value, and distributes it to the player's hands and the decks
         File packFile = new File(locationOfPlayerPack);
         try (Scanner packReader = new Scanner(packFile)) {
             for (int i = 0; i < 4; i++) {
                 for (int j = 0; j < numPlayers; j++) {
-                    // int nextValue = Integer.parseInt(packReader.nextLine());
                     int nextValue = packReader.nextInt();
                     Card card = new Card(nextValue);
                     players[j].addCard(card);
-                    // note - should catch error here for full hand
                 }
             }
             while (packReader.hasNextInt()) {
@@ -82,8 +78,6 @@ public class CardGame {
                     int nextValue = packReader.nextInt();
                     Card card = new Card(nextValue);
                     decks[i].addCard(card);
-                    // note - should catch error here for full deck
-                    // also catch error for no cards left in pack - because if pack file formatted correctly, then it should be able to finish this for loop each time
                 }
             }
         } catch (FileNotFoundException e) {
@@ -100,6 +94,7 @@ public class CardGame {
             }
         }
 
+        // starts all player threads
         ArrayList<Thread> threads = new ArrayList<>();
         for (Player player : players) {
             Thread thread = new Thread(player);
@@ -111,6 +106,7 @@ public class CardGame {
             thread.join();
         }
 
+        // when game over, write to the deck output files
         for (CardDeck deck : decks) {
             deck.writeDeckFile();
         }
@@ -121,12 +117,15 @@ public class CardGame {
     */
     static boolean checkPack(String location, int numPlayers) {
         File packfile = new File(location);
+
+        // If input is not a pack, returns false
         if (!packfile.isFile()) {
             System.out.println("Invalid pack");
             return false;
         }
         int cardCount = 0;
         try {
+            // iterates through the cards to count the number of cards in the pack
             Scanner reader = new Scanner(packfile);
             while (reader.hasNextLine()) {
                 String nextLine = reader.nextLine().trim();
@@ -142,7 +141,7 @@ public class CardGame {
         }
         
 
-        
+        // if card count is invalid, requests a valid pack. Packs must have 8 * number of players cards.
         if (cardCount != 8 * numPlayers) { //8n cards
             System.out.println("Invalid pack: pack must contain " + 8*numPlayers + " cards, but there are " + cardCount + " in this pack.");
             return false;

@@ -1,1 +1,1 @@
-deck1 contents: 8 5 8 1 7 6
+deck1 contents: 5 7 1

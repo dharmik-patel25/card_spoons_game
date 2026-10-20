@@ -2,8 +2,6 @@ import java.io.FileWriter; //Deque is a double-ended queue that allows for addin
 import java.io.IOException; // a resizeable array-based implementation of Deque interface and helps to interact 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.io.FileWriter;
-import java.io.IOException;
 
 /**
  * This class will be as a queue and will implement the FIFO stucture 
@@ -101,7 +99,6 @@ public class CardDeck {
             contents += Integer.toString(deck.removeFirst().getCardValue());
             contents += " ";
         }
-        // return deck.toString();
         return contents;
     }
 
@@ -112,7 +109,6 @@ public class CardDeck {
     }
 
     public synchronized void waitForCard() throws InterruptedException {
-        // if (deck.isEmpty()) {
         if (deck.size() < 4) {
             wait(50);
         }
@@ -143,7 +139,9 @@ public class CardDeck {
             throw new IllegalArgumentException("Cannot be null");
         }
 
-        // explain why this prevents deadlock!!!!!!!!!!!!!
+        // this helps prevents deadlock by locking decks in a global order
+        // stops decks being locked in different sequences (e.g. last player locking last deck before first deck)
+        // to help prevent circular wait
         CardDeck lockfirst;
         CardDeck locksecond;
 
@@ -166,7 +164,6 @@ public class CardDeck {
                         //puts the discard card at the back at final deck
                         finalDeck.deck.addLast(discardCard);
 
-                        // firstDeck.notifyAll();
                         return drawCard; 
                     }
                 } catch (Exception e) {

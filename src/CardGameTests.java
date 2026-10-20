@@ -17,10 +17,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Testing for CardGame class using JUnit 5
+ * Testing for CardGame class using JUnit 5.
  * 
  * Tests pack validation, games ran through CardGame itself
- * (input handling, immediate win, normal win, four players per player at all times, conserved cards, 2n output files)
+ * (input handling, immediate win, normal win, four players per player at all times, conserved cards, 2n output files).
  * This all simulates a full game 
  */
 public class CardGameTests {

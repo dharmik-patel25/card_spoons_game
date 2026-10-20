@@ -32,7 +32,10 @@ public class Player implements Runnable {
         this.rightDeck = rightDeck;
     }
 
-    //getter method to get the player number
+    /**
+     * getter method to get the player number
+     * @return the player number
+     */
     public int getPlayerNum() {
         return playerNum;
     }
@@ -51,7 +54,7 @@ public class Player implements Runnable {
             System.out.println("player " + playerNum + " wins");
         }
 
-
+        //checks if the player has already won
         if (hasPlayerWon() == true && winner.compareAndSet(0, playerNum)) {
             //prints to the terminal
             System.out.println("player " + playerNum + " wins");
@@ -66,7 +69,7 @@ public class Player implements Runnable {
 
             //the game continues until a player wins
             while (winner.get() == 0) {
-                // performs player turn on loop - made its own function in order to test this functionality
+                // performs player turn on loop - made its own function in order to call it from testing files
                 if (!doPlayerTurn(playerWriter, deckWriter)) {
                     leftDeck.waitForCard();
                     continue;
@@ -74,16 +77,15 @@ public class Player implements Runnable {
             }
 
             if (winner.get() != playerNum) {
+                // if another player has won, writes that to the player's file
                 playerWriter.write("player " + winner.get() + " has informed player " + playerNum + " that player " + winner.get() + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " final hand: " + playersCards());
-                // deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             } else {
-                //writes it in the file
+                // if the player has won, writes it to their file
                 playerWriter.write("player " + playerNum + " wins\n");
                 playerWriter.write("player " + playerNum + " exits\n");
                 playerWriter.write("player " + playerNum + " has the current cards of " + playersCards());
-                // deckWriter.write("deck" + playerNum + " contents: " + leftDeck.getDeck().trim() + "\n");
             }
 
             playerWriter.close();
@@ -102,14 +104,11 @@ public class Player implements Runnable {
      */
     boolean doPlayerTurn(FileWriter playerWriter, FileWriter deckWriter) throws IOException, InterruptedException{
         int discardPos = cardToDiscard();
-        // Card discard = getCard(discardPos);
         Card discard = hand[discardPos];
 
         Card cardDrawn = CardDeck.moveCard(leftDeck, rightDeck, discard);
 
         if (cardDrawn == null) {
-            // leftDeck.waitForCard();
-            // continue;
             return false;
         }
 
@@ -128,7 +127,6 @@ public class Player implements Runnable {
             winner.compareAndSet(0, playerNum);
             //prints to the terminal
             System.out.println("player " + playerNum + " has won");
-            // continue;
             return true;
         }
         return true;
@@ -146,13 +144,16 @@ public class Player implements Runnable {
             throw new IllegalArgumentException("A card cannot be null");
         }
             
-
+        //iterates through every spot in the hand. If one is empty, adds the card to that first empty spot.
+        //returns true if card added sucessfully
         for (int i = 0; i < 4; i++) {
             if (hand[i] == null) {
                 hand[i] = card;
                 return true;
             }
         }
+
+        //returns false if card can't be added, meaning deck is full
         return false;
     }
 
@@ -201,25 +202,26 @@ public class Player implements Runnable {
     }
 
     /**
-     * This methods chooses one of the 4 cards to discard into the deck 
-     * It does this by finding its denmination according to its player number 
-     * And it discards any other card at random 
+     * This methods chooses one of the 4 cards to discard into the deck, and returns its index in the hand array. 
+     * It does this by finding its denomination using its player number, 
+     * and then discarding any other card at random 
      */
     public synchronized int cardToDiscard() {
         List<Integer> discardList = new ArrayList<>();
 
-        //for loop that loops through each card and adds it to the list if it is not the denomination
+        //for loop that loops through each card and adds it's index to the list, if it is not the preferred denomination
         for (int i = 0; i < hand.length; i++) {
             if (hand[i].getCardValue() != playerNum) {
                 discardList.add(i);
             }    
         }
-        //Randomly chooses one of the cards
+        //Randomly chooses one of the cards, from the list of non-preferred cards, and returns its index
         if (!discardList.isEmpty()) {
             int removeCard = random.nextInt(discardList.size());
             return discardList.get(removeCard);
         }
 
+        //otherwise returns a random index (random card from othe hand)
         return random.nextInt(hand.length);
     }
 
