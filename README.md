@@ -10,15 +10,16 @@ JUnit version - **JUnit 5**, run with the JUnit Platform Console Standalone laun
 <br/>
 Put everything in the same folder as the .java files.
 <br/>
-Maven does not need to be installed because the repository includes the Maven Wrapper.
 ## Compiling the test suite
-From the folder containing all the files needed, (Card.java, CardDeck,java, CardGame.java, Player.java. These are all within src), run:
+From the folder containing all the files needed, (Card.java, CardDeck,java, CardGame.java, Player.java. These are all within src within the folder), run:
 <br/>
 javac -cp junit-platform-console-standalone-1.10.2.jar *.java
+<br/>
+Get the **Extension Pack for Java**, **Test Runner for Java**
 ## Running the test suite
 From the same folder:
 <br/>
-java -jar junit-platform-console-standalone-1.10.2.jar --class-path . --select-class CardDeckTests --select-class CardGameTests --select-class CardTests --select-class PlayerTests.
+java -jar junit-platform-console-standalone-1.10.2.jar --class-path . --select-class CardDeckTests --select-class CardGameTests --select-class CardTests --select-class PlayerTests  
 <br/>
 The tests create and delete their own pack and output files, so no other files are needed.
 <br/>
