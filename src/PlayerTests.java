@@ -17,6 +17,9 @@ public class PlayerTests {
         Player.winner.set(0);
     }
 
+    /**
+     * Creates a player and two decks with cards 1,2,3,4. The player has player number 1.
+     */
     void setupBasic() {
         testDeckLeft = new CardDeck(1);
         testDeckRight = new CardDeck(1);
@@ -35,6 +38,10 @@ public class PlayerTests {
         }
     }
 
+    /**
+     * Creates two decks with cards 1,2,3,4, and a player with cards 1,1,1,1, and player number 1. 
+     * Designed so that the player should immediately win.
+     */
     void setupImmediateWin() {
         testDeckLeft = new CardDeck(1);
         testDeckRight = new CardDeck(1);
@@ -53,6 +60,11 @@ public class PlayerTests {
         }
     }
 
+    /**
+     * Tests that the player's hand will not exceed size of 4
+     * @throws IOException
+     * @throws InterruptedException
+     */
     @Test
     void maintainsHandSize() throws IOException, InterruptedException{
         setupBasic();
@@ -66,6 +78,11 @@ public class PlayerTests {
         assertEquals (player.getPlayerHand().length, 4);
     }
 
+    /**
+     * Tests that the player's hand will not accept cards if full
+     * @throws IOException
+     * @throws InterruptedException
+     */
     @Test
     void handOverflow() throws IOException, InterruptedException {
         setupBasic();
@@ -73,8 +90,14 @@ public class PlayerTests {
         boolean cardAdded = player.addCard(card);
 
         assertFalse(cardAdded);
+        assertEquals(player.getPlayerHand().length, 4);
     }
 
+    /**
+     * Tests if the player will pick a preferred card to be discarded
+     * @throws IOException
+     * @throws InterruptedException
+     */
     @Test 
     void discardPicked() throws IOException, InterruptedException {
         setupBasic();
@@ -115,6 +138,11 @@ public class PlayerTests {
         assertTrue(hasFour);
     }
 
+    /**
+     * Tests that the value of static integer "win" refers to the winning player upon game win
+     * @throws IOException
+     * @throws InterruptedException
+     */
     @Test
     void correctWinnerValue() throws IOException, InterruptedException {
         setupImmediateWin();
@@ -126,24 +154,28 @@ public class PlayerTests {
     }
 
     // @Test
-    // void correctPlayerFile() throws IOException, InterruptedException {
+    // void correctWinnerAnnounced() throws IOException, InterruptedException {
     //     setupImmediateWin();
     //     FileWriter playerWriter = new FileWriter("player1_output.txt");
     //     FileWriter deckWriter = new FileWriter("deck1_output.txt");
 
     //     player.doPlayerTurn(playerWriter, deckWriter);
 
-    //     File outputFile = new File("player1_output.txt");
-
-    //     try (Scanner sc = new Scanner(outputFile)) {
-    //         while (sc.hasNextLine()) {
-    //             System.out.println(sc.nextLine());
+    //     // File outputFile = new File("player1_output.txt");
+    //     boolean lineFound = false;
+    //     Scanner sc = new Scanner(System.in);
+    //     while (sc.hasNextLine()) {
+    //         // System.out.println(sc.nextLine());
+    //         if (sc.nextLine() == "player 1 has won") {
+    //             lineFound = true;
     //         }
-    //     } catch (Exception e) {
-    //         e.printStackTrace();
+    //         System.out.println("true");
     //     }
 
-    //     // assertTrue(lineFound);
+    //     sc.close();
+
+
+    //     assertTrue(lineFound);
     // }
 
 }
