@@ -17,9 +17,7 @@ javac -cp junit-platform-console-standalone-1.10.2.jar *.java
 <br/>
 Get the **Extension Pack for Java**, **Test Runner for Java**
 ## Running the test suite
-From the same folder:
-<br/>
-java -jar junit-platform-console-standalone-1.10.2.jar --class-path . --select-class CardDeckTests --select-class CardGameTests --select-class CardTests --select-class PlayerTests  
+From the same folder:  
 <br/>
 The tests create and delete their own pack and output files, so no other files are needed.
 <br/>
