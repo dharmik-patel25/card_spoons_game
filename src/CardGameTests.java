@@ -38,7 +38,7 @@ public class CardGameTests {
                 if (System.currentTimeMillis() > timer) {
                     fail("Took longer than 10 seconds");
                 }
-                Thread.sleep(10);
+
             }
         }
 
@@ -65,7 +65,7 @@ public class CardGameTests {
         String[] words = line.trim().split(" ");
         int count = 0;
         for (int i = words.length - 1; i >= 0; i--) {
-            if (!words[i].matches("[0-9]+")) {
+            if (!words[i].matches("[0-9]")) {
                 break; //end of cards
             }
             count++;
